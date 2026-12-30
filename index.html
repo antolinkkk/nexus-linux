@@ -940,7 +940,7 @@ async function nxAction(action,el){
 <script>
 (function(){
  var btn=document.getElementById('fsBtn');if(!btn)return;
- var timer=null,hidden=false;
+ var timer=null,hidden=false,used=false;
  function particles(){
   var r=btn.getBoundingClientRect();
   for(var i=0;i<70;i++){
@@ -962,11 +962,12 @@ async function nxAction(action,el){
   btn.style.pointerEvents='none';
  }
  function show(delay){
+  if(used)return;
   if(hidden){hidden=false;btn.style.transition='opacity .35s ease, filter .35s ease, transform .35s ease';btn.style.opacity='1';btn.style.filter='none';btn.style.transform='none';btn.style.pointerEvents='auto';}
   clearTimeout(timer);timer=setTimeout(dissolve,delay||3000);
  }
  ['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,function(){show(3000)},{passive:true})});
- btn.addEventListener('click',function(){show(1000)});
+ btn.addEventListener('click',function(){used=true;clearTimeout(timer);timer=setTimeout(dissolve,1000)});
  show(3000);
 })();
 </script>
