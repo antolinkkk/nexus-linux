@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07152f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>NEXUS Linux</title>
 <style>
 :root{--glass:18px;--tint:rgba(9,22,48,.52);--line:rgba(255,255,255,.18);--accent:#39aaff}
@@ -206,6 +211,8 @@ body.nx-light .nx-msg.err{color:#a4262c}
 </head>
 <body>
 <div id="wall"></div>
+<button id="fsBtn" title="Tela cheia" aria-label="Tela cheia" style="position:fixed;top:14px;right:14px;z-index:100000;width:44px;height:44px;border-radius:14px;border:1px solid #ffffff40;background:rgba(10,25,50,.55);color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+
 <div id="firstSetup" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
  <div class="setupCard">
   <div style="font-size:12px;letter-spacing:2px;color:#78baff;font-weight:700">NEXUS • CONFIGURAÇÃO INICIAL</div>

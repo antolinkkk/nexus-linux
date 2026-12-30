@@ -1,0 +1,13 @@
+{
+  "name": "NEXUS Linux",
+  "short_name": "NEXUS",
+  "start_url": ".",
+  "scope": ".",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#07152f",
+  "theme_color": "#07152f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
