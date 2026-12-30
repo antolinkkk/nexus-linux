@@ -75,6 +75,133 @@ button,input{font:inherit}button{border:1px solid #ffffff28;color:white;backgrou
 #firstSetup .noPass{display:flex;align-items:center;gap:9px;margin-top:16px}#firstSetup .noPass input{width:18px;height:18px}
 #firstSetup .setupNote{font-size:12px;color:#a9bfdf}#setupError{min-height:18px;color:#ffaaaa;font-size:13px;margin-top:10px}
 
+
+/* ===== NEXUS Configurações 2.0 — Windows 11 + Liquid Glass ===== */
+#settings{width:min(1020px,97vw);height:min(700px,90dvh);border-radius:14px;--nx-card:rgba(255,255,255,.055);--nx-card2:rgba(255,255,255,.09);--nx-text:#f7faff;--nx-sub:rgba(235,242,255,.68);--nx-line:rgba(255,255,255,.13);--nx-hover:rgba(255,255,255,.1);color:var(--nx-text)}
+#settings.nx-light{--nx-card:rgba(255,255,255,.62);--nx-card2:rgba(255,255,255,.85);--nx-text:#1b1b1b;--nx-sub:rgba(27,27,27,.62);--nx-line:rgba(0,0,0,.09);--nx-hover:rgba(0,0,0,.055)}
+body.nx-light .glass{background:rgba(243,246,251,.74);color:#1b1b1b;border-color:rgba(0,0,0,.1)}
+body.nx-light .app button,body.nx-light #start button{color:#1b1b1b;background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12)}
+body.nx-light .app button.primary,body.nx-light #settings button.primary{background:var(--accent);color:#fff;border-color:transparent}
+body.nx-light #start input{background:rgba(255,255,255,.8);color:#1b1b1b}
+body.nx-light .shortcut{color:#fff;text-shadow:0 1px 8px #0009}
+body.nx-noanim *,body.nx-noanim *:before,body.nx-noanim *:after{animation-duration:.001s!important;transition-duration:.001s!important}
+body.nx-contrast #settings{--nx-card:rgba(0,0,0,.72);--nx-card2:rgba(0,0,0,.85);--nx-line:rgba(255,255,255,.55);--nx-sub:#fff}
+body.nx-bigtargets #settings button,body.nx-bigtargets #settings select,body.nx-bigtargets #settings input{min-height:48px}
+#settings .apphead{height:46px;padding:0 8px 0 16px;font-size:13px;font-weight:600}
+#settings .apphead .nx-winbtns{display:flex;gap:2px}
+#settings .apphead button{border:0;background:transparent;border-radius:6px;padding:7px 13px;color:inherit;font-size:13px}
+#settings .apphead button:hover{background:var(--nx-hover)}
+#settings .appbody{height:calc(100% - 46px);padding:0;overflow:hidden}
+#settingsRoot{height:100%}
+.nx-layout{display:grid;grid-template-columns:272px 1fr;height:100%}
+.nx-side{padding:18px 14px;overflow:auto;border-right:1px solid var(--nx-line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
+#settings.nx-light .nx-side{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.18))}
+.nx-profile{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;width:100%;text-align:left;background:transparent;border:0;color:inherit;border-radius:10px}
+.nx-profile:hover{background:var(--nx-hover)}
+.nx-profile img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#d7eaff;flex:none}
+.nx-profile b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-profile span{font-size:12px;color:var(--nx-sub)}
+.nx-searchbox{position:relative;margin:2px 2px 14px}
+.nx-searchbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--nx-sub)}
+.nx-searchbox input{width:100%;padding:9px 12px 9px 34px;border-radius:6px;border:1px solid var(--nx-line);border-bottom:2px solid var(--accent);background:var(--nx-card2);color:inherit;outline:none;font-size:13.5px}
+.nx-searchbox input::placeholder{color:var(--nx-sub)}
+.nx-nav{display:flex;flex-direction:column;gap:2px}
+.nx-nav button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:9px 11px;border:0;border-radius:7px;background:transparent;color:inherit;font-size:14px;position:relative}
+.nx-nav button:hover{background:var(--nx-hover)}
+.nx-nav button.on{background:var(--nx-hover);font-weight:600}
+.nx-nav button.on:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3.5px;border-radius:3px;background:var(--accent)}
+.nx-nav svg,.nx-ico svg{width:20px;height:20px;flex:none}
+.nx-main{overflow:auto;padding:26px 34px 44px;scroll-behavior:smooth}
+.nx-main h1{font-size:27px;font-weight:600;margin:2px 0 20px;letter-spacing:-.2px}
+.nx-main h2{font-size:15px;font-weight:600;margin:24px 0 10px}
+.nx-hero{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.nx-hero img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#d7eaff}
+.nx-hero h1{margin:0}
+.nx-hero p{margin:3px 0 0;color:var(--nx-sub);font-size:13px}
+.nx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:12px;margin-top:18px}
+.nx-cat{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:17px;border-radius:10px;border:1px solid var(--nx-line);background:var(--nx-card);color:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 16px rgba(0,0,0,.08);transition:background .15s,transform .15s}
+.nx-cat:hover{background:var(--nx-card2)}
+.nx-cat:active{transform:scale(.985)}
+.nx-cat .nx-ico{color:var(--accent)}
+.nx-cat b{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+.nx-cat span{font-size:12.5px;color:var(--nx-sub);line-height:1.4}
+.nx-card{border:1px solid var(--nx-line);background:var(--nx-card);border-radius:9px;overflow:hidden;margin-bottom:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.nx-row{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--nx-line);min-height:58px}
+.nx-row:last-child{border-bottom:0}
+.nx-row .nx-ico{color:var(--nx-sub);display:flex}
+.nx-row .nx-txt{flex:1;min-width:0}
+.nx-row .nx-txt b{display:block;font-size:14px;font-weight:500}
+.nx-row .nx-txt span{display:block;font-size:12.5px;color:var(--nx-sub);line-height:1.4;margin-top:1px}
+.nx-row .nx-ctl{flex:none;display:flex;align-items:center;gap:9px}
+button.nx-linkrow{width:100%;background:transparent;border:0;border-bottom:1px solid var(--nx-line);color:inherit;text-align:left;cursor:pointer;font:inherit}
+button.nx-linkrow:hover{background:var(--nx-hover)}
+.nx-chev{color:var(--nx-sub);font-size:17px;flex:none}
+.nx-switch{width:46px;height:24px;border-radius:999px;border:1px solid var(--nx-line);background:rgba(127,140,160,.35);position:relative;padding:0;flex:none;transition:background .18s}
+.nx-switch:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005;transition:left .18s}
+.nx-switch[aria-checked="true"]{background:var(--accent);border-color:transparent}
+.nx-switch[aria-checked="true"]:after{left:25px}
+.nx-state{font-size:13px;color:var(--nx-sub);min-width:52px;text-align:right}
+#settings select,#settings input[type=text],#settings input[type=password],#settings input[type=number]{padding:8px 10px;border-radius:6px;border:1px solid var(--nx-line);background:var(--nx-card2);color:inherit;font-size:13.5px;outline:none;max-width:210px}
+#settings select option{color:#111}
+#settings input[type=range]{accent-color:var(--accent);width:min(190px,38vw)}
+.nx-val{font-size:13px;color:var(--nx-sub);min-width:44px;text-align:right}
+#settings .nx-btn{padding:8px 15px;border-radius:6px;border:1px solid var(--nx-line);background:var(--nx-card2);color:inherit;font-size:13.5px}
+#settings .nx-btn:hover{background:var(--nx-hover)}
+#settings .nx-btn.primary{background:var(--accent);color:#fff;border-color:transparent;font-weight:600}
+#settings .nx-btn.danger{color:#ff8f8f}
+body.nx-light #settings .nx-btn.danger{color:#c42b1c}
+.nx-seg{display:flex;background:rgba(127,140,160,.22);border-radius:8px;padding:3px;gap:2px}
+.nx-seg button{border:0;background:transparent;color:inherit;padding:6px 12px;border-radius:6px;font-size:13px}
+.nx-seg button.on{background:var(--nx-card2);font-weight:600;box-shadow:0 1px 5px #0003}
+.nx-swatches{display:flex;gap:9px;flex-wrap:wrap}
+.nx-swatch{width:38px;height:38px;border-radius:50%;border:2px solid transparent;padding:0;position:relative}
+.nx-swatch.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
+.nx-walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:11px;padding:14px 16px}
+.nx-wall{height:74px;border-radius:9px;border:2px solid var(--nx-line);padding:0;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.nx-wall.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.nx-wall span{position:absolute;left:0;right:0;bottom:0;padding:3px 7px;font-size:11px;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.nx-note{font-size:12.5px;color:var(--nx-sub);line-height:1.55;padding:11px 16px}
+.nx-note b{color:inherit}
+.nx-msg{margin:12px 0;padding:11px 14px;border-radius:8px;background:var(--nx-card2);border:1px solid var(--nx-line);font-size:13.5px;line-height:1.5}
+.nx-msg.err{border-color:#ff8f8f88;color:#ffb3b3}
+body.nx-light .nx-msg.err{color:#a4262c}
+.nx-form{display:grid;gap:9px;padding:14px 16px}
+.nx-form label{font-size:13px;color:var(--nx-sub)}
+.nx-form input{width:100%;max-width:none!important}
+.nx-form .nx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.nx-acct{display:flex;align-items:center;gap:13px;padding:12px 16px;border-bottom:1px solid var(--nx-line);width:100%;background:transparent;border-top:0;border-left:0;border-right:0;color:inherit;text-align:left;font:inherit}
+.nx-acct:hover{background:var(--nx-hover)}
+.nx-acct img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#d7eaff}
+.nx-acct .nx-txt{flex:1;min-width:0}.nx-acct b{display:block;font-size:14.5px}.nx-acct span{font-size:12.5px;color:var(--nx-sub)}
+.nx-badge{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600}
+.nx-meter{height:7px;border-radius:99px;background:rgba(127,140,160,.3);overflow:hidden;margin:8px 16px 14px}
+.nx-meter i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.nx-kv{display:flex;justify-content:space-between;gap:16px;padding:10px 16px;border-bottom:1px solid var(--nx-line);font-size:13.5px}
+.nx-kv:last-child{border-bottom:0}.nx-kv span{color:var(--nx-sub)}.nx-kv b{font-weight:500;text-align:right;word-break:break-word}
+.nx-topbar{display:none}
+#nxToast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,16px);z-index:60;max-width:min(430px,92vw);padding:13px 17px;border-radius:12px;background:rgba(20,28,45,.92);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px);box-shadow:0 14px 40px #0007;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+#nxToast.show{opacity:1;transform:translate(-50%,0)}
+#nxOverlay{position:fixed;inset:0;z-index:8;pointer-events:none}
+#nxFps{position:fixed;top:10px;left:10px;z-index:70;background:#000a;color:#7CFC9A;font:12px monospace;padding:5px 9px;border-radius:7px;display:none}
+.app.nx-max{width:100vw!important;height:100dvh!important;left:0!important;top:0!important;transform:none!important;border-radius:0}
+@media(max-width:700px){
+ .nx-layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .nx-side{border-right:0;border-bottom:1px solid var(--nx-line);padding:10px 12px 8px;overflow:visible}
+ .nx-profile{padding:2px 4px 9px}.nx-profile img{width:40px;height:40px}
+ .nx-searchbox{margin-bottom:9px}
+ .nx-nav{flex-direction:row;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}
+ .nx-nav::-webkit-scrollbar{display:none}
+ .nx-nav button{width:auto;white-space:nowrap;padding:7px 11px;font-size:13px;gap:8px}
+ .nx-nav button svg{width:17px;height:17px}
+ .nx-nav button.on:before{left:10px;right:10px;top:auto;bottom:0;width:auto;height:3px}
+ .nx-main{padding:18px 15px 40px}
+ .nx-main h1{font-size:23px}
+ .nx-grid{grid-template-columns:1fr}
+ .nx-row{flex-wrap:wrap}
+ .nx-row .nx-ctl{margin-left:34px}
+ #settings select{max-width:62vw}
+}
+@media(orientation:landscape) and (max-height:520px){#settings{height:96dvh}.nx-main{padding-top:16px}}
 </style>
 </head>
 <body>
@@ -116,20 +243,14 @@ button,input{font:inherit}button{border:1px solid #ffffff28;color:white;backgrou
   <div id="clockcard" class="glass"><strong id="deskclock">12:00</strong><span id="deskdate"></span></div>
   <div id="taskbar" class="glass"><button id="startbtn" aria-label="Iniciar">⊞</button><button data-app="files">🗂️</button><button data-app="settings">⚙️</button><button data-app="terminal">▣</button></div>
   <section id="start" class="glass"><h2>Iniciar</h2><input id="search" placeholder="Pesquisar aplicativos (somente aqui)"><div class="files"><button data-app="files">🗂️ Arquivos</button><button data-app="settings">⚙️ Configurações</button><button data-app="terminal">▣ Terminal</button></div></section>
-  <section id="settings" class="app glass"><header class="apphead"><span>⚙️ Configurações</span><button data-close="settings">✕</button></header><div class="appbody"><div class="settingsgrid"><nav class="nav"><button data-tab="personal">Personalização</button><button data-tab="accounts">Contas</button><button data-tab="system">Sistema</button><button data-tab="abouttab">Sobre</button></nav><div>
-    <div id="personal" class="tab"><h2>Personalização</h2><div class="panel"><h3>Papel de parede</h3><div class="row"><span>Escolher imagem do aparelho</span><button id="pickwall">Selecionar imagem</button></div><input id="wallinput" type="file" accept="image/*" hidden><div class="row"><button class="wallbtn" data-wall="blue" style="background:linear-gradient(135deg,#07142f,#087be9)"></button><button class="wallbtn" data-wall="purple" style="background:linear-gradient(135deg,#190b43,#a44bda)"></button><button class="wallbtn" data-wall="green" style="background:linear-gradient(135deg,#052c2b,#16a78d)"></button><button class="wallbtn" data-wall="sunset" style="background:linear-gradient(135deg,#47153f,#ef8c42)"></button></div></div>
-    <div class="panel"><h3>Efeitos visuais</h3><div class="row"><label for="blur">Intensidade Liquid Glass</label><input id="blur" type="range" min="0" max="32" value="18"></div><div class="row"><span>Fundo animado</span><button id="animate">Desativado</button></div></div></div>
-    <div id="accounts" class="tab" hidden><h2>Contas</h2><div id="profileManager" class="panel"><h3>Usuários do NEXUS</h3><p>Gerencie até 5 contas, altere nomes e escolha fotos de perfil. Essas opções ficam disponíveis dentro das Configurações.</p><div id="profileRows"></div><div class="managerActions"><button class="primary" id="addProfile">＋ Adicionar usuário</button><button id="changeProfilePassword">Alterar senha da conta selecionada</button></div><input id="profilePhotoInput" type="file" accept="image/*"></div></div>
-    <div id="system" class="tab" hidden><h2>Sistema</h2><div class="panel"><h3>Experiência de desktop</h3><p>Barra de tarefas inferior, menu Iniciar e janelas sem pesquisa fixa no topo.</p><p>Este protótipo funciona como interface web no Android.</p></div></div>
-    <div id="abouttab" class="tab" hidden><h2>Sobre</h2><div class="panel"><h3>NEXUS Linux — protótipo 0.1</h3><p>Interface experimental de desktop para Android.</p></div></div>
-  </div></div></div></section>
+  <section id="settings" class="app glass"><header class="apphead"><span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="vertical-align:-3px;margin-right:7px"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Configurações</span><span class="nx-winbtns"><button id="nxMinBtn" aria-label="Minimizar">–</button><button id="nxMaxBtn" aria-label="Maximizar">▢</button><button data-close="settings" aria-label="Fechar">✕</button></span></header><div class="appbody"><div id="settingsRoot"></div></div><input id="nxWallInput" type="file" accept="image/*" hidden><input id="nxPhotoInput" type="file" accept="image/*" hidden><input id="nxImportInput" type="file" accept="application/json,.json" hidden></section>
   <section id="files" class="app glass"><header class="apphead"><span>🗂️ Gerenciador de Arquivos</span><button data-close="files">✕</button></header><div class="appbody"><p>Escolha arquivos e pastas usando o seletor seguro do Android.</p><div class="panel"><button id="choosefiles">Abrir arquivos do dispositivo</button><input id="fileinput" type="file" multiple><p id="filehint">Os itens escolhidos aparecerão abaixo.</p></div><div id="filelist" class="files"></div><p style="opacity:.7;font-size:12px">Limitação desta versão: o navegador só mostra os arquivos que você selecionar. Acesso amplo ao armazenamento e operações de mover/excluir exigem integração Android nativa.</p></div></section>
   <section id="terminal" class="app glass"><header class="apphead"><span>▣ Terminal</span><button data-close="terminal">✕</button></header><div class="appbody"><div class="panel"><p>NEXUS Shell — demonstração visual</p><code>nexus@android:~$</code><p>Para executar comandos Linux reais, conectaremos esta interface ao Termux em uma próxima etapa.</p></div></div></section>
   <section id="about" class="app glass"><header class="apphead"><span>ⓘ Sobre</span><button data-close="about">✕</button></header><div class="appbody"><h2>NEXUS Linux</h2><p>Desktop experimental inspirado no Windows 11, com visual Liquid Glass.</p></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-function updateClock(){let d=new Date(),time=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),date=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});$('lockclock').textContent=time;$('deskclock').textContent=time;$('lockdate').textContent=date;$('deskdate').textContent=d.toLocaleDateString('pt-BR')}
+function updateClock(){let d=new Date(),loc=(window.NXS&&window.NXS.lang)||'pt-BR',h12=!!(window.NXS&&window.NXS.clock24===false),time=d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit',hour12:h12}),date=d.toLocaleDateString(loc,{weekday:'long',day:'2-digit',month:'long'});$('lockclock').textContent=time;$('deskclock').textContent=time;$('lockdate').textContent=date;$('deskdate').textContent=d.toLocaleDateString(loc)}
 updateClock();setInterval(updateClock,1000);
 let loginRevealed=false;
 function revealLogin(){
@@ -196,62 +317,609 @@ $('setupNoPassword').onchange=e=>{const disabled=e.target.checked;$('setupPasswo
 if(!localStorage.getItem('nexusSetupComplete')){
  if(hadSavedProfiles){localStorage.setItem('nexusSetupComplete','yes')}else{$('firstSetup').style.display='flex';$('lock').style.display='none';$('desktop').style.display='none'}
 }
-// O gerenciamento de contas fica dentro das Configurações, como no Windows.
-function openAccountSettings(){
- $('settings').style.display='block';
- $('start').style.display='none';
- document.querySelectorAll('.tab').forEach(t=>t.hidden=true);
- $('accounts').hidden=false;
- renderProfileRows();
-}
-
-function renderProfileRows(){
- const root=$('profileRows');root.innerHTML='';
- profiles.forEach((u,i)=>{
-  const row=document.createElement('div');row.className='profileRow';
-  const img=document.createElement('img');img.src=u.photo||defaultAvatar();
-  const name=document.createElement('input');name.type='text';name.maxLength=24;name.value=u.name;name.setAttribute('aria-label','Nome do perfil');
-  name.onchange=()=>{profiles[i].name=name.value.trim()||'Usuário';saveProfiles();renderSelectedProfile();renderProfileRows()};
-  const photo=document.createElement('button');photo.textContent='Foto';photo.onclick=()=>{photoTarget=i;$('profilePhotoInput').click()};
-  const choose=document.createElement('button');choose.textContent=i===selectedProfile?'Atual':'Selecionar';
-  choose.onclick=()=>{selectedProfile=i;renderSelectedProfile();renderProfileRows()};
-  row.append(img,name,photo,choose);root.append(row);
- });
-}
-$('addProfile').onclick=async()=>{
- if(profiles.length>=5){alert('O limite é de 5 usuários.');return}
- const name=prompt('Nome da nova conta:','Novo usuário '+(profiles.length+1));if(name===null)return;
- const pass=prompt('Defina uma senha para esta conta (mínimo 4 caracteres). Deixe vazio para não usar senha:','');if(pass===null)return;
- const user={name:name.trim()||'Novo usuário',photo:'',noPassword:!pass,passwordHash:'',passwordSalt:''};
- if(pass){if(pass.length<4){alert('A senha precisa ter pelo menos 4 caracteres.');return}const h=await makePasswordHash(pass);user.passwordHash=h.hash;user.passwordSalt=h.salt}
- profiles.push(user);selectedProfile=profiles.length-1;saveProfiles();renderProfileRows();renderSelectedProfile();
-};
-$('changeProfilePassword').onclick=async()=>{
- const u=profiles[selectedProfile];const pass=prompt('Nova senha (mínimo 4 caracteres). Deixe vazio para remover a senha:','');if(pass===null)return;
- if(!pass){u.noPassword=true;u.passwordHash='';u.passwordSalt='';delete u.password;saveProfiles();renderSelectedProfile();alert('Senha removida desta conta.');return}
- if(pass.length<4){alert('A senha precisa ter pelo menos 4 caracteres.');return}
- const h=await makePasswordHash(pass);u.noPassword=false;u.passwordHash=h.hash;u.passwordSalt=h.salt;delete u.password;saveProfiles();renderSelectedProfile();alert('Senha atualizada.');
-};
-$('profilePhotoInput').onchange=e=>{
- const f=e.target.files[0];if(!f)return;
- const reader=new FileReader();reader.onload=()=>{
-  profiles[photoTarget].photo=reader.result;saveProfiles();renderProfileRows();renderSelectedProfile();
- };reader.readAsDataURL(f);e.target.value='';
-};
 renderSelectedProfile();
 function openApp(id){$(id).style.display='block';$('start').style.display='none'}
 document.querySelectorAll('[data-app]').forEach(x=>x.onclick=()=>openApp(x.dataset.app));
 document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>$(x.dataset.close).style.display='none');
 $('startbtn').onclick=()=>{$('start').style.display=$('start').style.display==='block'?'none':'block'};
-document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.hidden=true);$(x.dataset.tab).hidden=false});
-$('pickwall').onclick=()=>$('wallinput').click();
-$('wallinput').onchange=e=>{let f=e.target.files[0];if(f){let reader=new FileReader();reader.onload=()=>{setWallpaper(reader.result)};reader.readAsDataURL(f)}};
-function setWallpaper(value){document.body.classList.remove('animated');$('wall').style.backgroundImage='url(\"'+value+'\")';$('wall').style.backgroundSize='cover';$('wall').style.backgroundPosition='center';try{localStorage.setItem('nexusWallpaper',value)}catch(e){}}
+function setWallpaper(value){document.body.classList.remove('animated');if(!value){$('wall').style.backgroundImage='';return}$('wall').style.backgroundImage=value.startsWith('linear-gradient')?value:'url("'+value+'")';$('wall').style.backgroundSize='cover';$('wall').style.backgroundPosition='center';try{localStorage.setItem('nexusWallpaper',value)}catch(e){}}
 try{const savedWallpaper=localStorage.getItem('nexusWallpaper');if(savedWallpaper)setWallpaper(savedWallpaper)}catch(e){}
-document.querySelectorAll('[data-wall]').forEach(x=>x.onclick=()=>{const w=({blue:'data:image/webp;base64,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',purple:'linear-gradient(135deg,#190b43,#6c35a6,#130d31)',green:'linear-gradient(135deg,#052c2b,#16a78d,#061c32)',sunset:'linear-gradient(135deg,#47153f,#ef8c42,#24113c)'})[x.dataset.wall];setWallpaper(w.startsWith('data:')?w:'linear-gradient(135deg,#190b43,#6c35a6,#130d31)'.replace('linear-gradient(135deg,#190b43,#6c35a6,#130d31)',w))});
-$('blur').oninput=e=>document.documentElement.style.setProperty('--glass',e.target.value+'px');
-$('animate').onclick=()=>{document.body.classList.toggle('animated');$('animate').textContent=document.body.classList.contains('animated')?'Ativado':'Desativado'};
 $('choosefiles').onclick=()=>$('fileinput').click();
 $('fileinput').onchange=e=>{let files=[...e.target.files];$('filelist').innerHTML='';files.forEach(f=>{let el=document.createElement('div');el.className='file';el.textContent='📄 '+f.name;let sub=document.createElement('small');sub.textContent=' · '+(f.size/1024).toFixed(1)+' KB';el.append(sub);$('filelist').append(el)});$('filehint').textContent=files.length+' arquivo(s) selecionado(s)'};
+
+/* ===== NEXUS Configurações 2.0 ===== */
+const NX_VERSION='2.0';
+const NX_DEFAULTS={theme:'dark',accent:'#39aaff',blur:18,transparency:52,animatedWall:false,animations:true,lockWall:'default',lockClock:true,lockDate:true,clock24:true,lang:'pt-BR',font:'Segoe UI',fontSize:15,taskbarSize:'normal',taskbarAlign:'center',taskbarPos:'bottom',taskbarLabels:false,startSearch:true,startPinned:true,brightness:100,nightLight:false,textScale:100,volume:70,muted:false,notifSound:true,notifications:true,dnd:false,notifBadges:true,powerSaver:false,screenTimeout:0,rememberApps:false,snapWindows:true,clipHistory:false,bluetooth:false,wifi:true,dataSaver:false,gameMode:false,fps:false,highContrast:false,reduceMotion:false,bigTargets:false,colorFilter:'none',diagnostics:false,autoUpdate:true,lastUpdateCheck:'',deviceName:'NEXUS Android',lastBluetooth:'',clipText:''};
+let S={...NX_DEFAULTS};
+try{const saved=JSON.parse(localStorage.getItem('nexusSettings2'));if(saved&&typeof saved==='object')S={...NX_DEFAULTS,...saved}}catch(e){}
+function saveSettings(){window.NXS=S;try{localStorage.setItem('nexusSettings2',JSON.stringify(S))}catch(e){nxToast('Não foi possível salvar as configurações neste navegador.')}}
+const NX_ICONS={
+home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+system:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+bluetooth:'<path d="M7 8l10 8-5 4V4l5 4L7 16"/>',
+wifi:'<path d="M3 10a13 13 0 0 1 18 0M6.5 13.5a8 8 0 0 1 11 0M10 17a3.5 3.5 0 0 1 4 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>',
+palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-.6-1.6.4-2.4c.8-.7 2-.6 3-.6A4.6 4.6 0 0 0 22 11.4C21.7 6.7 17.3 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.2" fill="currentColor"/>',
+apps:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+account:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+game:'<path d="M7 8h10a5 5 0 0 1 5 5c0 2.2-1.8 4-4 4-1.2 0-2.3-.5-3-1.4H9c-.7.9-1.8 1.4-3 1.4-2.2 0-4-1.8-4-4a5 5 0 0 1 5-5z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18.5" cy="14" r=".9" fill="currentColor"/>',
+access:'<circle cx="12" cy="4.5" r="1.8"/><path d="M5 9.5c2.3.6 4.6.9 7 .9s4.7-.3 7-.9M12 10.5v4l-2.8 6M12 14.5l2.8 6"/>',
+shield:'<path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/>',
+update:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5"/>',
+display:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 9h18M9 21h6M12 17v4"/>',
+sound:'<path d="M4 10v4h3.5L12 18V6l-4.5 4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+battery:'<rect x="2.5" y="8" width="17" height="8" rx="2"/><path d="M22 11v2"/><rect x="5" y="10.5" width="9" height="3" rx="1" fill="currentColor" stroke="none"/>',
+storage:'<ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8"/>',
+multi:'<rect x="3" y="5" width="12" height="14" rx="2"/><path d="M9 5h10a2 2 0 0 1 2 2v10"/>',
+recovery:'<path d="M4 12a8 8 0 1 0 2.3-5.6M4 3v4.5h4.5"/><path d="M12 8v4l3 2"/>',
+clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4.5A2.5 2.5 0 0 1 12 3a2.5 2.5 0 0 1 2.5 1.5"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor"/>',
+image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/>',
+theme:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>',
+drop:'<path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>',
+lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+taskbar:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16h18"/>',
+start:'<rect x="4" y="4" width="7.5" height="7.5"/><rect x="12.5" y="4" width="7.5" height="7.5"/><rect x="4" y="12.5" width="7.5" height="7.5"/><rect x="12.5" y="12.5" width="7.5" height="7.5"/>',
+font:'<path d="M5 20L12 4l7 16M7.8 14h8.4"/>',
+spark:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+key:'<circle cx="8" cy="14" r="4.5"/><path d="M11.5 10.5L20 2M16.5 5.5l3 3M13.8 8.2l2.4 2.4"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
+camera:'<path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+download:'<path d="M12 4v11M7 10.5L12 15.5l5-5M4.5 20h15"/>',
+upload:'<path d="M12 15V4M7 8.5L12 3.5l5 5M4.5 20h15"/>',
+power:'<path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>',
+check:'<path d="M4.5 12.5l5 5L19.5 7"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+function nxIcon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(NX_ICONS[n]||NX_ICONS.info)+'</svg>'}
+function nxEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nxNorm(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+let nxToastTimer=null;
+function nxToast(msg){let t=$('nxToast');if(!t){t=document.createElement('div');t.id='nxToast';document.body.append(t)}t.textContent=msg;t.classList.add('show');clearTimeout(nxToastTimer);nxToastTimer=setTimeout(()=>t.classList.remove('show'),3400)}
+function nxNotify(title,body){if(S.dnd||!S.notifications){nxToast(title+(body?' — '+body:''));return}
+ if('Notification' in window&&Notification.permission==='granted'){try{new Notification(title,{body:body||''});return}catch(e){}}
+ nxToast(title+(body?' — '+body:''));if(S.notifSound&&!S.muted)nxBeep()}
+let nxAudio=null;
+function nxBeep(){try{nxAudio=nxAudio||new (window.AudioContext||window.webkitAudioContext)();const o=nxAudio.createOscillator(),g=nxAudio.createGain();o.frequency.value=880;o.type='sine';g.gain.value=Math.max(0,Math.min(1,S.volume/100))*.18;o.connect(g);g.connect(nxAudio.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,nxAudio.currentTime+.45);o.stop(nxAudio.currentTime+.5)}catch(e){nxToast('O navegador não permitiu reproduzir o som de teste.')}}
+function nxCurrentUser(){return profiles[selectedProfile]||profiles[0]}
+function applySettings(){window.NXS=S;
+ const root=document.documentElement;
+ root.style.setProperty('--glass',(S.powerSaver||S.gameMode?Math.min(S.blur,8):S.blur)+'px');
+ root.style.setProperty('--accent',S.accent);
+ const a=Math.max(.15,Math.min(.92,S.transparency/100));
+ root.style.setProperty('--tint',S.theme==='light'?`rgba(243,246,251,${a})`:`rgba(9,22,48,${a})`);
+ root.style.setProperty('--line',S.theme==='light'?'rgba(0,0,0,.12)':'rgba(255,255,255,.18)');
+ document.body.classList.toggle('nx-light',S.theme==='light');
+ document.body.classList.toggle('nx-noanim',!S.animations||S.reduceMotion||S.powerSaver);
+ document.body.classList.toggle('nx-contrast',S.highContrast);
+ document.body.classList.toggle('nx-bigtargets',S.bigTargets);
+ document.body.classList.toggle('animated',!!S.animatedWall);
+ document.body.style.fontFamily=`"${S.font}",system-ui,sans-serif`;
+ document.body.style.fontSize=(S.fontSize*S.textScale/100)+'px';
+ document.documentElement.lang=S.lang;
+ const st=$('settings');if(st)st.classList.toggle('nx-light',S.theme==='light');
+ const tb=$('taskbar');
+ if(tb){const h=S.taskbarSize==='small'?46:S.taskbarSize==='large'?70:58;tb.style.height=h+'px';
+  tb.style.justifyContent=S.taskbarAlign==='left'?'flex-start':'center';
+  if(S.taskbarPos==='top'){tb.style.top='0';tb.style.bottom='auto'}else{tb.style.bottom='0';tb.style.top='auto'}}
+ const srch=$('search');if(srch)srch.style.display=S.startSearch?'block':'none';
+ const startApps=document.querySelector('#start .files');if(startApps)startApps.style.display=S.startPinned?'flex':'none';
+ const startMenu=$('start');if(startMenu)startMenu.style.bottom=S.taskbarPos==='top'?'auto':'68px';
+ if(startMenu)startMenu.style.top=S.taskbarPos==='top'?'68px':'auto';
+ let ov=$('nxOverlay');if(!ov){ov=document.createElement('div');ov.id='nxOverlay';document.body.append(ov)}
+ const dark=(100-S.brightness)/160;
+ ov.style.background=S.nightLight?`rgba(255,140,40,${.13+dark})`:`rgba(0,0,0,${dark})`;
+ ov.style.mixBlendMode=S.nightLight?'multiply':'normal';
+ const wall=$('wall');if(wall)wall.style.filter=S.colorFilter==='gray'?'grayscale(1)':S.colorFilter==='invert'?'invert(1)':'';
+ $('lockclock').style.display=S.lockClock?'':'none';
+ $('lockdate').style.display=S.lockDate?'':'none';
+ const lock=$('lock');
+ if(S.lockWall==='same'){const w=localStorage.getItem('nexusWallpaper');if(w)lock.style.backgroundImage=w.startsWith('linear-gradient')?w:`url("${w}")`}
+ else if(S.lockWall!=='default'){lock.style.backgroundImage=S.lockWall}
+ else lock.style.backgroundImage='';
+ nxFpsToggle();nxArmTimeout();updateClock();
+}
+let nxFpsRaf=null;
+function nxFpsToggle(){let el=$('nxFps');if(!el){el=document.createElement('div');el.id='nxFps';document.body.append(el)}
+ if(!S.fps){el.style.display='none';if(nxFpsRaf)cancelAnimationFrame(nxFpsRaf);nxFpsRaf=null;return}
+ el.style.display='block';let frames=0,last=performance.now();
+ const loop=t=>{frames++;if(t-last>=500){el.textContent=Math.round(frames*1000/(t-last))+' FPS';frames=0;last=t}if(S.fps)nxFpsRaf=requestAnimationFrame(loop)};
+ if(!nxFpsRaf)nxFpsRaf=requestAnimationFrame(loop)}
+let nxTimeoutTimer=null;
+function nxArmTimeout(){clearTimeout(nxTimeoutTimer);if(!S.screenTimeout)return;
+ nxTimeoutTimer=setTimeout(()=>{if($('desktop').style.display==='block')nxLockNow()},S.screenTimeout*60000)}
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>nxArmTimeout(),{passive:true}));
+function nxLockNow(){$('desktop').style.display='none';document.querySelectorAll('.app').forEach(a=>a.style.display='none');
+ $('start').style.display='none';loginRevealed=false;$('lock').classList.remove('leaving');
+ $('lockclock').style.display=S.lockClock?'':'none';$('lockdate').style.display=S.lockDate?'':'none';
+ $('unlock').style.display='';$('login').style.display='none';$('login').classList.remove('entering');
+ $('lock').style.display='flex';renderSelectedProfile()}
+function nxPowerOff(){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#000;z-index:9998;display:flex;align-items:center;justify-content:center;color:#8aa4c8;font-size:14px;cursor:pointer';o.textContent='NEXUS desligado — toque para ligar';o.onclick=()=>{o.remove();nxLockNow()};document.body.append(o);$('desktop').style.display='none'}
+/* controles */
+function nxRow(icon,title,desc,ctl){return `<div class="nx-row"><span class="nx-ico">${nxIcon(icon)}</span><span class="nx-txt"><b>${title}</b>${desc?`<span>${desc}</span>`:''}</span><span class="nx-ctl">${ctl||''}</span></div>`}
+function nxLink(icon,title,desc,page){return `<button class="nx-row nx-linkrow" data-nav="${page}"><span class="nx-ico">${nxIcon(icon)}</span><span class="nx-txt"><b>${title}</b>${desc?`<span>${desc}</span>`:''}</span><span class="nx-chev">›</span></button>`}
+function nxToggle(key){const on=!!S[key];return `<span class="nx-state">${on?'Ativado':'Desativado'}</span><button class="nx-switch" role="switch" aria-checked="${on}" aria-label="${key}" data-toggle="${key}"></button>`}
+function nxSelect(key,opts){return `<select data-set="${key}" aria-label="${key}">`+opts.map(o=>`<option value="${nxEsc(o[0])}"${String(S[key])===String(o[0])?' selected':''}>${nxEsc(o[1])}</option>`).join('')+'</select>'}
+function nxRange(key,min,max,unit){return `<input type="range" min="${min}" max="${max}" value="${S[key]}" data-range="${key}" aria-label="${key}"><span class="nx-val" data-valfor="${key}">${S[key]}${unit||''}</span>`}
+function nxSeg(key,opts){return '<span class="nx-seg">'+opts.map(o=>`<button data-seg="${key}" data-value="${nxEsc(o[0])}" class="${String(S[key])===String(o[0])?'on':''}">${nxEsc(o[1])}</button>`).join('')+'</span>'}
+function nxBtn(action,label,cls,extra){return `<button class="nx-btn ${cls||''}" data-action="${action}" ${extra||''}>${label}</button>`}
+function nxCard(inner){return `<div class="nx-card">${inner}</div>`}
+function nxNote(t){return `<div class="nx-note">${t}</div>`}
+const NX_WALLS=[['default','Padrão NEXUS',''],['blue','Azul Windows','linear-gradient(135deg,#07142f,#087be9)'],['purple','Roxo','linear-gradient(135deg,#190b43,#a44bda)'],['green','Verde','linear-gradient(135deg,#052c2b,#16a78d)'],['sunset','Pôr do sol','linear-gradient(135deg,#47153f,#ef8c42)'],['graphite','Grafite','linear-gradient(135deg,#101216,#3a4152)'],['rose','Rosa','linear-gradient(135deg,#3d0a2e,#e75480)']];
+const NX_ACCENTS=['#39aaff','#0067c0','#8764b8','#e74856','#ff8c00','#107c10','#038387','#ca5010'];
+const NX_CATS=[
+['system','Sistema','system','Tela, som, notificações, energia'],
+['bluetooth','Bluetooth e dispositivos','bluetooth','Bluetooth, mouse, teclado, áudio'],
+['network','Rede e Internet','wifi','Wi-Fi, dados móveis, modo avião'],
+['personal','Personalização','palette','Plano de fundo, temas, cores'],
+['apps','Aplicativos','apps','Aplicativos instalados, padrões'],
+['accounts','Contas','account','Suas contas, entrada, sincronização'],
+['time','Hora e idioma','clock','Data, hora, idioma, região'],
+['games','Jogos','game','Modo de jogo, desempenho'],
+['access','Acessibilidade','access','Texto, contraste, movimento'],
+['privacy','Privacidade e segurança','shield','Permissões, dados, segurança'],
+['update','Windows Update','update','Atualizações do NEXUS Linux']];
+let nxPage='home',nxQuery='',nxMsg='',nxMsgErr=false,nxAcctSel=null,nxConfirm=null,nxAsync={};
+function nxSetMsg(m,err){nxMsg=m||'';nxMsgErr=!!err}
+function nxMsgHtml(){return nxMsg?`<div class="nx-msg${nxMsgErr?' err':''}">${nxMsg}</div>`:''}
+function nxHome(){const u=nxCurrentUser();
+ return `<div class="nx-hero"><img src="${u.photo||defaultAvatar()}" alt=""><div><h1>${nxEsc(u.name)}</h1><p>${nxEsc(S.deviceName)} · Conta local do NEXUS</p></div></div>
+ ${nxMsgHtml()}
+ <div class="nx-grid">${NX_CATS.map(c=>`<button class="nx-cat" data-nav="${c[0]}"><span class="nx-ico">${nxIcon(c[2])}</span><span><b>${c[1]}</b><span>${c[3]}</span></span></button>`).join('')}</div>`}
+function nxCatPage(id){const c=NX_CATS.find(x=>x[0]===id);return c?c[1]:id}
+function nxSystem(){return `<h1>Sistema</h1>${nxMsgHtml()}${nxCard(
+ nxLink('display','Tela','Brilho, escala de texto, luz noturna','sys-display')+
+ nxLink('sound','Som','Volume e sons do NEXUS','sys-sound')+
+ nxLink('bell','Notificações','Avisos do NEXUS e do navegador','sys-notifications')+
+ nxLink('battery','Energia e bateria','Economia de energia e tempo de tela','sys-power')+
+ nxLink('storage','Armazenamento','Espaço usado pelos dados do NEXUS','sys-storage')+
+ nxLink('multi','Multitarefa','Janelas e aplicativos recentes','sys-multitask')+
+ nxLink('recovery','Recuperação','Backup, restauração e redefinição','sys-recovery')+
+ nxLink('clip','Área de transferência','Copiar e colar dentro do NEXUS','sys-clipboard')+
+ nxLink('info','Informações do sistema','Dispositivo, navegador e versão','sys-about'))}
+ ${nxCard(nxRow('power','Bloquear agora','Volta para a tela de bloqueio do NEXUS',nxBtn('lock-now','Bloquear'))+
+ nxRow('update','Reiniciar interface','Recarrega o NEXUS mantendo suas configurações',nxBtn('restart','Reiniciar'))+
+ nxRow('power','Desligar','Escurece a tela; toque para ligar de novo',nxBtn('power-off','Desligar')))}`}
+function nxSysDisplay(){const scr=screen.width+' × '+screen.height;
+ return `<h1>Tela</h1>${nxMsgHtml()}${nxCard(
+ nxRow('sun','Brilho do NEXUS','Ajusta o brilho da área de trabalho (não altera o brilho do Android)',nxRange('brightness',30,100,'%'))+
+ nxRow('moon','Luz noturna','Filtro quente para usar à noite',nxToggle('nightLight'))+
+ nxRow('font','Escala de texto','Tamanho do texto em todo o NEXUS',nxRange('textScale',85,130,'%'))+
+ nxRow('display','Resolução da tela','Informada pelo navegador',`<span class="nx-val">${scr}</span>`)+
+ nxRow('display','Tela cheia','Usa a tela inteira do aparelho',nxBtn('fullscreen','Ativar')))}
+ ${nxNote('O brilho e a luz noturna valem só dentro do ambiente NEXUS/web. Para o brilho real do aparelho, use as configurações do Android.')}`}
+function nxSysSound(){return `<h1>Som</h1>${nxMsgHtml()}${nxCard(
+ nxRow('sound','Volume do NEXUS','Volume dos sons gerados pelo NEXUS',nxRange('volume',0,100,'%'))+
+ nxRow('sound','Silenciar','Desliga os sons do NEXUS',nxToggle('muted'))+
+ nxRow('bell','Sons de notificação','Tocar som ao receber avisos do NEXUS',nxToggle('notifSound'))+
+ nxRow('sound','Testar som','Reproduz um tom no volume escolhido',nxBtn('test-sound','Testar')))}
+ ${nxNote('Estes controles afetam apenas os sons do NEXUS. O volume do Android continua sendo controlado pelos botões do aparelho.')}`}
+function nxSysNotifications(){const perm=('Notification' in window)?Notification.permission:'indisponível';
+ const permTxt=perm==='granted'?'Permitidas':perm==='denied'?'Bloqueadas no navegador':perm==='default'?'Ainda não solicitadas':'Indisponível neste navegador';
+ return `<h1>Notificações</h1>${nxMsgHtml()}${nxCard(
+ nxRow('bell','Notificações do NEXUS','Avisos internos do sistema',nxToggle('notifications'))+
+ nxRow('moon','Não perturbe','Silencia os avisos do NEXUS',nxToggle('dnd'))+
+ nxRow('bell','Permissão do navegador',permTxt,perm==='default'?nxBtn('notif-permission','Solicitar'):'')+
+ nxRow('bell','Enviar notificação de teste','Verifica se os avisos estão chegando',nxBtn('notif-test','Enviar')))}`}
+function nxSysPower(){const b=nxAsync.battery;
+ const batt=b?`${Math.round(b.level*100)}%${b.charging?' · carregando':''}`:'Não informado pelo navegador';
+ return `<h1>Energia e bateria</h1>${nxMsgHtml()}${nxCard(
+ nxRow('battery','Bateria do aparelho',batt,b&&b.level!=null?`<span class="nx-val">${Math.round(b.level*100)}%</span>`:'')+
+ (b&&b.level!=null?`<div class="nx-meter"><i style="width:${Math.round(b.level*100)}%"></i></div>`:'')+
+ nxRow('battery','Economia de energia','Reduz blur e animações do NEXUS',nxToggle('powerSaver'))+
+ nxRow('clock','Desligar a tela (bloquear)','Bloqueia o NEXUS após inatividade',nxSelect('screenTimeout',[[0,'Nunca'],[1,'1 minuto'],[2,'2 minutos'],[5,'5 minutos'],[10,'10 minutos']])))}
+ ${nxNote('A bateria mostrada é a real do aparelho quando o navegador permite a leitura. A economia de energia atua só sobre os efeitos do NEXUS.')}`}
+function nxLocalUsage(){let total=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);total+=(k.length+(localStorage.getItem(k)||'').length)*2}}catch(e){}return total}
+function nxFmtBytes(n){if(n==null||isNaN(n))return '—';if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB'}
+function nxSysStorage(){const local=nxLocalUsage(),est=nxAsync.storage;
+ const pct=est&&est.quota?Math.min(100,est.usage/est.quota*100):null;
+ return `<h1>Armazenamento</h1>${nxMsgHtml()}${nxCard(
+ nxRow('storage','Dados do NEXUS neste navegador','Contas, fotos de perfil, papel de parede e configurações',`<span class="nx-val">${nxFmtBytes(local)}</span>`)+
+ nxRow('storage','Espaço do site (navegador)',est?`${nxFmtBytes(est.usage)} usados de ${nxFmtBytes(est.quota)} disponíveis para este site`:'Calculando…',pct!=null?`<span class="nx-val">${pct.toFixed(1)}%</span>`:'')+
+ (pct!=null?`<div class="nx-meter"><i style="width:${pct}%"></i></div>`:'')+
+ nxRow('image','Papel de parede personalizado',localStorage.getItem('nexusWallpaper')?'Há uma imagem salva':'Nenhuma imagem salva',localStorage.getItem('nexusWallpaper')?nxBtn('clear-wallpaper','Remover'):'')+
+ nxRow('trash','Limpar configurações','Volta as Configurações ao padrão, sem apagar contas',nxBtn('reset-settings','Limpar')))}
+ ${nxNote('Estes números são do armazenamento web do NEXUS, não do armazenamento total do Android.')}`}
+function nxSysMultitask(){return `<h1>Multitarefa</h1>${nxMsgHtml()}${nxCard(
+ nxRow('multi','Lembrar aplicativos abertos','Reabre as janelas que estavam abertas ao recarregar',nxToggle('rememberApps'))+
+ nxRow('multi','Maximizar com toque duplo','Toque duplo no título da janela maximiza/restaura',nxToggle('snapWindows'))+
+ nxRow('apps','Fechar todos os aplicativos','Fecha as janelas abertas do desktop',nxBtn('close-apps','Fechar todos')))}`}
+function nxSysRecovery(){return `<h1>Recuperação</h1>${nxMsgHtml()}${nxCard(
+ nxRow('download','Exportar backup','Baixa contas e configurações em um arquivo JSON',nxBtn('export-backup','Exportar'))+
+ nxRow('upload','Importar backup','Restaura um backup exportado do NEXUS',nxBtn('import-backup','Importar'))+
+ nxRow('recovery','Redefinir configurações','Volta só as Configurações ao padrão',nxBtn('reset-settings','Redefinir'))+
+ nxRow('trash','Redefinir o NEXUS','Apaga contas, fotos e configurações deste navegador',nxConfirm==='factory'?nxBtn('factory-reset','Confirmar apagamento','danger'):nxBtn('factory-ask','Redefinir','danger')))}
+ ${nxNote('<b>Atenção:</b> o backup contém os dados das contas (incluindo hashes de senha). Guarde o arquivo em local seguro e não o compartilhe.')}`}
+function nxSysClipboard(){return `<h1>Área de transferência</h1>${nxMsgHtml()}${nxCard(
+ nxRow('clip','Histórico no NEXUS','Guarda o último texto copiado por esta página',nxToggle('clipHistory')))+
+ `<div class="nx-form"><label for="nxClipText">Texto para copiar</label><input type="text" id="nxClipText" value="${nxEsc(S.clipText)}" placeholder="Digite algo para testar">
+ <div class="nx-actions">${nxBtn('clip-copy','Copiar','primary')}${nxBtn('clip-paste','Colar da área de transferência')}</div></div>`}
+ ${nxNote('Copiar e colar usa a área de transferência real do aparelho quando o navegador permite; pode ser necessário autorizar o acesso.')}`}
+function nxSysAbout(){const nav=navigator;
+ const rows=[['Nome do dispositivo',S.deviceName],['Sistema','NEXUS Linux'],['Configurações','Versão '+NX_VERSION],['Ambiente','Desktop web para Android (não é uma distribuição Linux nativa)'],['Navegador',nav.userAgent],['Idioma do navegador',nav.language||'—'],['Tela',screen.width+' × '+screen.height+' · '+(window.devicePixelRatio||1)+'x'],['Núcleos do processador',nav.hardwareConcurrency||'Não informado'],['Memória do aparelho',nav.deviceMemory?('≈ '+nav.deviceMemory+' GB'):'Não informada pelo navegador'],['Conexão',nav.onLine?'Online':'Offline']];
+ return `<h1>Informações do sistema</h1>${nxMsgHtml()}${nxCard(`<div class="nx-form"><label for="nxDeviceName">Nome do dispositivo</label><input type="text" id="nxDeviceName" maxlength="32" value="${nxEsc(S.deviceName)}"><div class="nx-actions">${nxBtn('rename-device','Salvar nome','primary')}</div></div>`)}
+ ${nxCard(rows.map(r=>`<div class="nx-kv"><span>${r[0]}</span><b>${nxEsc(r[1])}</b></div>`).join(''))}`}
+function nxPersonal(){return `<h1>Personalização</h1>${nxMsgHtml()}${nxCard(
+ nxLink('image','Plano de fundo','Imagem ou gradiente da área de trabalho','per-wallpaper')+
+ nxLink('theme','Temas','Claro ou escuro','per-themes')+
+ nxLink('drop','Cores','Cor de destaque do sistema','per-colors')+
+ nxLink('lock','Tela de bloqueio','Relógio, data e imagem de bloqueio','per-lock')+
+ nxLink('taskbar','Barra de tarefas','Posição, tamanho e alinhamento','per-taskbar')+
+ nxLink('start','Menu Iniciar','Pesquisa e aplicativos fixados','per-start')+
+ nxLink('font','Fontes','Fonte e tamanho do texto','per-fonts')+
+ nxLink('spark','Efeitos visuais','Liquid Glass, transparência e animações','per-effects'))}`}
+function nxWallButtons(action,current){return '<div class="nx-walls">'+NX_WALLS.map(w=>{
+ const style=w[2]?`background:${w[2]}`:'background:linear-gradient(135deg,#07152f,#0a3d91)';
+ const on=current===w[0]||(w[2]&&current===w[2]);
+ return `<button class="nx-wall${on?' on':''}" style="${style}" data-action="${action}" data-wall="${nxEsc(w[0])}" aria-label="${w[1]}"><span>${w[1]}</span></button>`}).join('')+'</div>'}
+function nxPerWallpaper(){const cur=localStorage.getItem('nexusWallpaper')||'default';
+ const isCustom=cur.startsWith('data:');
+ return `<h1>Plano de fundo</h1>${nxMsgHtml()}${nxCard(
+ nxRow('image','Imagem do aparelho',isCustom?'Você está usando uma imagem personalizada':'Escolha uma foto para a área de trabalho',nxBtn('pick-wallpaper','Selecionar imagem'))+
+ nxWallButtons('set-wallpaper',isCustom?'':cur)+
+ nxRow('spark','Fundo animado','Gradiente em movimento atrás do desktop',nxToggle('animatedWall')))}
+ ${nxNote('A imagem é reduzida e salva apenas neste navegador, para funcionar offline.')}`}
+function nxPerThemes(){return `<h1>Temas</h1>${nxMsgHtml()}${nxCard(
+ nxRow('theme','Tema do NEXUS','Claro ou escuro para janelas, barra de tarefas e Iniciar',nxSeg('theme',[['light','Claro'],['dark','Escuro']]))+
+ nxRow('drop','Cor de destaque','Usada em botões, interruptores e seleções',nxBtn('goto-colors','Escolher cor'))+
+ nxRow('image','Plano de fundo','Imagem da área de trabalho',nxBtn('goto-wallpaper','Alterar')))}`}
+function nxPerColors(){return `<h1>Cores</h1>${nxMsgHtml()}${nxCard(
+ `<div class="nx-row"><span class="nx-ico">${nxIcon('drop')}</span><span class="nx-txt"><b>Cor de destaque</b><span>Escolha a cor principal do NEXUS</span></span></div>
+ <div class="nx-row"><span class="nx-swatches">${NX_ACCENTS.map(c=>`<button class="nx-swatch${S.accent===c?' on':''}" style="background:${c}" data-action="set-accent" data-color="${c}" aria-label="Cor ${c}"></button>`).join('')}</span></div>`+
+ nxRow('theme','Tema','Claro ou escuro',nxSeg('theme',[['light','Claro'],['dark','Escuro']]))+
+ nxRow('spark','Transparência das janelas','Quanto mais alto, mais opacas as superfícies',nxRange('transparency',20,92,'%')))}`}
+function nxPerLock(){return `<h1>Tela de bloqueio</h1>${nxMsgHtml()}${nxCard(
+ nxRow('clock','Mostrar relógio','Relógio grande na tela de bloqueio',nxToggle('lockClock'))+
+ nxRow('clock','Mostrar data','Data abaixo do relógio',nxToggle('lockDate'))+
+ nxRow('image','Imagem de bloqueio','Padrão, igual ao desktop ou um gradiente',nxSelect('lockWall',[['default','Padrão NEXUS'],['same','Igual ao plano de fundo'],...NX_WALLS.filter(w=>w[2]).map(w=>[w[2],w[1]])]))+
+ nxRow('lock','Testar tela de bloqueio','Bloqueia agora para você ver o resultado',nxBtn('lock-now','Bloquear')))}
+ ${nxNote('A tela de bloqueio e o login continuam os mesmos; aqui você só ajusta a aparência e o que aparece nela.')}`}
+function nxPerTaskbar(){return `<h1>Barra de tarefas</h1>${nxMsgHtml()}${nxCard(
+ nxRow('taskbar','Posição','Parte inferior ou superior da tela',nxSeg('taskbarPos',[['bottom','Inferior'],['top','Superior']]))+
+ nxRow('taskbar','Alinhamento','Ícones no centro ou à esquerda',nxSeg('taskbarAlign',[['center','Centro'],['left','Esquerda']]))+
+ nxRow('taskbar','Tamanho','Altura da barra de tarefas',nxSeg('taskbarSize',[['small','Pequena'],['normal','Normal'],['large','Grande']])))}`}
+function nxPerStart(){return `<h1>Menu Iniciar</h1>${nxMsgHtml()}${nxCard(
+ nxRow('search','Mostrar pesquisa','Campo de pesquisa no topo do Iniciar',nxToggle('startSearch'))+
+ nxRow('apps','Mostrar aplicativos fixados','Grade de aplicativos do Iniciar',nxToggle('startPinned'))+
+ nxRow('start','Abrir o menu Iniciar','Veja o resultado agora',nxBtn('open-start','Abrir')))}`}
+function nxPerFonts(){return `<h1>Fontes</h1>${nxMsgHtml()}${nxCard(
+ nxRow('font','Fonte do sistema','Fonte usada em todo o NEXUS',nxSelect('font',[['Segoe UI','Segoe UI'],['system-ui','Fonte do aparelho'],['Roboto','Roboto'],['Georgia','Georgia (serifa)'],['monospace','Monoespaçada']]))+
+ nxRow('font','Tamanho do texto','Tamanho base da interface',nxRange('fontSize',13,19,'px'))+
+ nxRow('access','Escala de acessibilidade','Amplia o texto além do tamanho base',nxRange('textScale',85,130,'%')))}`}
+function nxPerEffects(){return `<h1>Efeitos visuais</h1>${nxMsgHtml()}${nxCard(
+ nxRow('spark','Intensidade Liquid Glass','Desfoque atrás das janelas translúcidas',nxRange('blur',0,32,'px'))+
+ nxRow('spark','Transparência das janelas','Opacidade das superfícies de vidro',nxRange('transparency',20,92,'%'))+
+ nxRow('spark','Animações','Transições e movimentos da interface',nxToggle('animations'))+
+ nxRow('image','Fundo animado','Gradiente em movimento no desktop',nxToggle('animatedWall')))}`}
+function nxAcctType(u){return u.noPassword?'Sem senha':(u.pin?'Entrada com PIN':'Entrada com senha')}
+function nxAccounts(){if(nxAcctSel==null||!profiles[nxAcctSel])nxAcctSel=selectedProfile;
+ const u=profiles[nxAcctSel];
+ const list=profiles.map((p,i)=>`<button class="nx-acct" data-action="acct-select" data-index="${i}"><img src="${p.photo||defaultAvatar()}" alt=""><span class="nx-txt"><b>${nxEsc(p.name)}</b><span>${nxAcctType(p)}</span></span>${i===selectedProfile?'<span class="nx-badge">Atual</span>':''}<span class="nx-chev">›</span></button>`).join('');
+ return `<h1>Contas</h1>${nxMsgHtml()}
+ <h2>Suas informações</h2>${nxCard(`<div class="nx-hero" style="padding:16px 16px 4px"><img src="${u.photo||defaultAvatar()}" alt=""><div><h1 style="font-size:21px">${nxEsc(u.name)}</h1><p>${nxAcctType(u)} · Conta local</p></div></div>
+ <div class="nx-form"><label for="nxAcctName">Nome da conta</label><input type="text" id="nxAcctName" maxlength="24" value="${nxEsc(u.name)}">
+ <div class="nx-actions">${nxBtn('acct-rename','Salvar nome','primary')}${nxBtn('acct-photo','Alterar foto')}${nxAcctSel!==selectedProfile?nxBtn('acct-use','Usar esta conta no login'):''}</div></div>`)}
+ <h2>Outros usuários (${profiles.length} de 5)</h2>${nxCard(list+
+  (profiles.length<5?nxRow('plus','Adicionar outra pessoa','Cria uma nova conta local do NEXUS',nxBtn('acct-add-open','Adicionar conta')):nxNote('Limite de 5 contas atingido.')))}
+ ${nxConfirm==='add'?`<h2>Nova conta</h2>${nxCard(`<div class="nx-form">
+  <label for="nxNewName">Nome</label><input type="text" id="nxNewName" maxlength="24" placeholder="Nome do usuário">
+  <label for="nxNewPass">Senha ou PIN (deixe vazio para entrar sem senha)</label><input type="password" id="nxNewPass" placeholder="Mínimo de 4 caracteres; PIN: 4 a 6 números">
+  <label><input type="checkbox" id="nxNewIsPin"> Usar como PIN (somente números)</label>
+  <div class="nx-actions">${nxBtn('acct-add','Criar conta','primary')}${nxBtn('acct-cancel','Cancelar')}</div></div>`)}`:''}
+ <h2>Opções de entrada</h2>${nxCard(
+  nxRow('key','Senha ou PIN',u.noPassword?'Esta conta entra sem senha':'Alterar a credencial de entrada desta conta',nxBtn('acct-pass-open',u.noPassword?'Definir':'Alterar'))+
+  (u.noPassword?'':nxRow('lock','Remover senha/PIN','A conta passará a entrar sem credencial',nxBtn('acct-pass-remove','Remover')))+
+  nxRow('lock','Bloquear agora','Volta para a tela de bloqueio',nxBtn('lock-now','Bloquear')))}
+ ${nxConfirm==='password'?nxCard(`<div class="nx-form">
+  <label for="nxPass1">Nova senha ou PIN</label><input type="password" id="nxPass1" autocomplete="new-password" placeholder="Mínimo de 4 caracteres; PIN: 4 a 6 números">
+  <label for="nxPass2">Confirmar</label><input type="password" id="nxPass2" autocomplete="new-password" placeholder="Digite novamente">
+  <label><input type="checkbox" id="nxPassIsPin"> Usar como PIN (somente números)</label>
+  <div class="nx-actions">${nxBtn('acct-pass-save','Salvar','primary')}${nxBtn('acct-cancel','Cancelar')}</div></div>`):''}
+ <h2>Remover conta</h2>${nxCard(
+  profiles.length<=1?nxNote('É preciso manter pelo menos uma conta no NEXUS.'):
+  nxRow('trash','Remover “'+nxEsc(u.name)+'”','Apaga esta conta e sua foto deste navegador',
+   nxConfirm==='remove'?nxBtn('acct-remove','Confirmar remoção','danger'):nxBtn('acct-remove-ask','Remover conta','danger')))}
+ ${nxNote('As contas são locais deste navegador e usam o mesmo login da tela inicial. Senhas e PINs são guardados com hash (PBKDF2), nunca em texto puro.')}`}
+function nxBluetooth(){const supported='bluetooth' in navigator;
+ return `<h1>Bluetooth e dispositivos</h1>${nxMsgHtml()}${nxCard(
+ nxRow('bluetooth','Bluetooth do NEXUS','Preferência local; não liga/desliga o Bluetooth do Android',nxToggle('bluetooth'))+
+ nxRow('bluetooth','Adicionar dispositivo',supported?'Procura um dispositivo Bluetooth próximo (o navegador pede permissão)':'Este navegador não oferece acesso a Bluetooth para páginas web',supported?nxBtn('bt-scan','Procurar'):'')+
+ (S.lastBluetooth?nxRow('check','Último dispositivo escolhido',nxEsc(S.lastBluetooth),nxBtn('bt-forget','Esquecer')):'')+
+ nxRow('apps','Dispositivos de entrada','Teclado, mouse e toque são gerenciados pelo Android',nxBtn('goto-access','Acessibilidade')))}
+ ${nxNote('Por segurança, uma página web não pode ligar ou desligar o Bluetooth do aparelho. O botão Procurar usa a API oficial do navegador e só acessa o dispositivo que você escolher.')}`}
+function nxNetwork(){const c=navigator.connection;
+ const conn=c?`${c.effectiveType||'—'}${c.downlink?' · ≈ '+c.downlink+' Mbps':''}${c.rtt?' · '+c.rtt+' ms':''}`:'Não informado pelo navegador';
+ return `<h1>Rede e Internet</h1>${nxMsgHtml()}${nxCard(
+ nxRow('wifi','Estado da conexão',navigator.onLine?'Conectado (online)':'Sem conexão (offline)',`<span class="nx-val">${navigator.onLine?'Online':'Offline'}</span>`)+
+ nxRow('wifi','Tipo de conexão',conn,'')+
+ nxRow('wifi','Wi-Fi (preferência do NEXUS)','Não liga/desliga o Wi-Fi do Android',nxToggle('wifi'))+
+ nxRow('globe','Economia de dados','Evita verificações automáticas em segundo plano',nxToggle('dataSaver'))+
+ nxRow('update','Testar conexão','Verifica se este site responde agora',nxBtn('net-test','Testar')))}
+ ${nxNote('O estado e o tipo de conexão são reais, lidos do navegador. Ligar/desligar Wi-Fi e dados móveis só é possível nas configurações do Android.')}`}
+function nxApps(){const apps=[['files','Arquivos','Seletor seguro de arquivos do Android'],['settings','Configurações','Esta janela'],['terminal','Terminal','Demonstração visual (Termux em etapa futura)'],['about','Sobre','Informações do NEXUS']];
+ return `<h1>Aplicativos</h1>${nxMsgHtml()}<h2>Aplicativos do NEXUS</h2>${nxCard(apps.map(a=>
+  nxRow('apps',a[1],a[2],nxBtn('open-app','Abrir','',`data-app="${a[0]}"`))).join(''))}
+ <h2>Dados</h2>${nxCard(
+  nxRow('storage','Armazenamento dos aplicativos','Dados locais guardados neste navegador',nxBtn('goto-storage','Ver armazenamento'))+
+  nxRow('trash','Limpar dados das Configurações','Volta as Configurações ao padrão',nxBtn('reset-settings','Limpar')))}
+ ${nxNote('Estes são os aplicativos do ambiente NEXUS. Os aplicativos instalados no Android são gerenciados nas configurações do aparelho.')}`}
+function nxTime(){const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'—';
+ const now=new Date().toLocaleString(S.lang,{dateStyle:'full',timeStyle:'medium',hour12:!S.clock24});
+ return `<h1>Hora e idioma</h1>${nxMsgHtml()}${nxCard(
+ nxRow('clock','Data e hora agora',now,'')+
+ nxRow('globe','Fuso horário',tz,'')+
+ nxRow('clock','Formato de hora','Relógio da tela de bloqueio e do desktop',nxSeg('clock24',[['true','24 horas'],['false','12 horas']]))+
+ nxRow('globe','Idioma do NEXUS','Afeta relógio, datas e o idioma da página',nxSelect('lang',[['pt-BR','Português (Brasil)'],['en-US','English (US)'],['es-ES','Español']])))}
+ ${nxNote('A hora é a do aparelho. Os textos das Configurações permanecem em português nesta versão.')}`}
+function nxGames(){const pads=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];
+ return `<h1>Jogos</h1>${nxMsgHtml()}${nxCard(
+ nxRow('game','Modo de jogo','Reduz blur, animações e silencia avisos enquanto joga',nxToggle('gameMode'))+
+ nxRow('game','Contador de FPS','Mostra os quadros por segundo da interface',nxToggle('fps'))+
+ nxRow('game','Controle conectado',pads.length?pads.map(p=>nxEsc(p.id)).join(', '):'Nenhum controle detectado pelo navegador',nxBtn('gamepad-check','Verificar')))}
+ ${nxNote('O modo de jogo atua sobre os efeitos do NEXUS; ele não altera o desempenho de jogos do Android.')}`}
+function nxAccess(){return `<h1>Acessibilidade</h1>${nxMsgHtml()}${nxCard(
+ nxRow('font','Escala de texto','Amplia o texto de todo o NEXUS',nxRange('textScale',85,130,'%'))+
+ nxRow('eye','Alto contraste','Fundos mais escuros e bordas reforçadas nas Configurações',nxToggle('highContrast'))+
+ nxRow('access','Reduzir movimento','Desliga animações e transições',nxToggle('reduceMotion'))+
+ nxRow('access','Alvos de toque maiores','Botões e campos mais altos nas Configurações',nxToggle('bigTargets'))+
+ nxRow('eye','Filtro de cor do plano de fundo','Escala de cinza ou cores invertidas no papel de parede',nxSelect('colorFilter',[['none','Nenhum'],['gray','Escala de cinza'],['invert','Inverter cores']])))}`}
+function nxPrivacy(){const perms=nxAsync.perms||{};
+ const ptxt=v=>v==='granted'?'Permitido':v==='denied'?'Bloqueado':v==='prompt'?'Perguntar ao usar':'Não informado';
+ return `<h1>Privacidade e segurança</h1>${nxMsgHtml()}${nxCard(
+ nxRow('bell','Permissão de notificações',ptxt(perms.notifications),nxBtn('goto-notifications','Gerenciar'))+
+ nxRow('clip','Permissão da área de transferência',ptxt(perms['clipboard-read']),'')+
+ nxRow('shield','Diagnóstico local','Guarda apenas preferências neste navegador; nada é enviado',nxToggle('diagnostics'))+
+ nxRow('globe','Minha localização','Só é lida se você tocar no botão (o navegador pede permissão)',nxBtn('geo','Verificar'))+
+ nxRow('key','Contas e senhas','Senhas e PINs com hash PBKDF2, guardados localmente',nxBtn('goto-accounts','Gerenciar contas'))+
+ nxRow('trash','Apagar dados do NEXUS','Contas, fotos e configurações deste navegador',nxBtn('goto-recovery','Recuperação')))}
+ ${nxNote('O NEXUS não envia seus dados para nenhum servidor: contas e configurações ficam no armazenamento local deste navegador.')}`}
+function nxUpdate(){return `<h1>Windows Update</h1>${nxMsgHtml()}${nxCard(
+ nxRow('check','NEXUS Linux','Configurações versão '+NX_VERSION+' · desktop web',`<span class="nx-badge">Atual</span>`)+
+ nxRow('update','Verificar atualizações','Confere se a página publicada responde e registra a verificação',nxBtn('update-check','Verificar agora'))+
+ nxRow('clock','Última verificação',S.lastUpdateCheck?new Date(S.lastUpdateCheck).toLocaleString('pt-BR'):'Nunca', '')+
+ nxRow('update','Verificação automática','Ao abrir as Configurações (respeita a economia de dados)',nxToggle('autoUpdate')))}
+ <h2>Novidades desta versão</h2>${nxCard(nxNote('Configurações 2.0: página inicial estilo Windows 11 com busca, Sistema completo, Personalização persistente (temas, cores, barra de tarefas, fontes e efeitos), Contas com PIN e remoção confirmada, e páginas funcionais de Bluetooth, Rede, Aplicativos, Hora e idioma, Jogos, Acessibilidade, Privacidade e Update.'))}
+ ${nxNote('As atualizações chegam quando uma nova versão do arquivo é publicada no GitHub; recarregar a página baixa a versão mais recente.')}`}
+const NX_PAGES={
+home:{title:'Início',cat:'home',icon:'home',render:nxHome,kw:'inicio pagina principal'},
+system:{title:'Sistema',cat:'system',icon:'system',render:nxSystem,kw:'sistema computador dispositivo'},
+'sys-display':{title:'Tela',cat:'system',icon:'display',render:nxSysDisplay,kw:'tela brilho monitor resolucao luz noturna night light escala'},
+'sys-sound':{title:'Som',cat:'system',icon:'sound',render:nxSysSound,kw:'som volume audio alto falante mudo silencioso'},
+'sys-notifications':{title:'Notificações',cat:'system',icon:'bell',render:nxSysNotifications,kw:'notificacoes avisos alerta nao perturbe sininho'},
+'sys-power':{title:'Energia e bateria',cat:'system',icon:'battery',render:nxSysPower,kw:'bateria energia carga economia desligar tela timeout'},
+'sys-storage':{title:'Armazenamento',cat:'system',icon:'storage',render:nxSysStorage,kw:'armazenamento espaco disco memoria limpar cache'},
+'sys-multitask':{title:'Multitarefa',cat:'system',icon:'multi',render:nxSysMultitask,kw:'multitarefa janelas recentes snap maximizar'},
+'sys-recovery':{title:'Recuperação',cat:'system',icon:'recovery',render:nxSysRecovery,kw:'recuperacao backup restaurar redefinir reset fabrica exportar importar'},
+'sys-clipboard':{title:'Área de transferência',cat:'system',icon:'clip',render:nxSysClipboard,kw:'area de transferencia copiar colar clipboard historico'},
+'sys-about':{title:'Informações do sistema',cat:'system',icon:'info',render:nxSysAbout,kw:'sobre informacoes sistema versao dispositivo nome especificacoes'},
+bluetooth:{title:'Bluetooth e dispositivos',cat:'bluetooth',icon:'bluetooth',render:nxBluetooth,kw:'bluetooth dispositivos fone mouse teclado parear'},
+network:{title:'Rede e Internet',cat:'network',icon:'wifi',render:nxNetwork,kw:'rede internet wifi wi-fi dados conexao online offline'},
+personal:{title:'Personalização',cat:'personal',icon:'palette',render:nxPersonal,kw:'personalizacao aparencia visual tema'},
+'per-wallpaper':{title:'Plano de fundo',cat:'personal',icon:'image',render:nxPerWallpaper,kw:'plano de fundo papel de parede wallpaper imagem foto fundo animado'},
+'per-themes':{title:'Temas',cat:'personal',icon:'theme',render:nxPerThemes,kw:'temas tema claro escuro dark light modo noturno'},
+'per-colors':{title:'Cores',cat:'personal',icon:'drop',render:nxPerColors,kw:'cores cor destaque accent transparencia'},
+'per-lock':{title:'Tela de bloqueio',cat:'personal',icon:'lock',render:nxPerLock,kw:'tela de bloqueio lock relogio data imagem bloqueio'},
+'per-taskbar':{title:'Barra de tarefas',cat:'personal',icon:'taskbar',render:nxPerTaskbar,kw:'barra de tarefas taskbar posicao tamanho alinhamento dock'},
+'per-start':{title:'Menu Iniciar',cat:'personal',icon:'start',render:nxPerStart,kw:'menu iniciar start pesquisa fixados'},
+'per-fonts':{title:'Fontes',cat:'personal',icon:'font',render:nxPerFonts,kw:'fontes fonte letra tamanho texto tipografia'},
+'per-effects':{title:'Efeitos visuais',cat:'personal',icon:'spark',render:nxPerEffects,kw:'efeitos visuais liquid glass blur desfoque transparencia animacoes vidro'},
+apps:{title:'Aplicativos',cat:'apps',icon:'apps',render:nxApps,kw:'aplicativos apps programas instalados padrao'},
+accounts:{title:'Contas',cat:'accounts',icon:'account',render:nxAccounts,kw:'contas conta usuario usuarios senha pin foto perfil login entrada remover criar'},
+time:{title:'Hora e idioma',cat:'time',icon:'clock',render:nxTime,kw:'hora idioma data relogio fuso horario regiao linguagem 24 horas'},
+games:{title:'Jogos',cat:'games',icon:'game',render:nxGames,kw:'jogos game modo de jogo fps controle gamepad desempenho'},
+access:{title:'Acessibilidade',cat:'access',icon:'access',render:nxAccess,kw:'acessibilidade contraste texto grande movimento toque filtro cor daltonismo'},
+privacy:{title:'Privacidade e segurança',cat:'privacy',icon:'shield',render:nxPrivacy,kw:'privacidade seguranca permissoes localizacao dados diagnostico camera microfone'},
+update:{title:'Windows Update',cat:'update',icon:'update',render:nxUpdate,kw:'windows update atualizacao atualizar versao novidades'}};
+function nxSearchResults(q){const nq=nxNorm(q).trim();if(!nq)return[];
+ const terms=nq.split(/\s+/);
+ return Object.entries(NX_PAGES).filter(([id,p])=>id!=='home')
+  .map(([id,p])=>{const hay=nxNorm(p.title+' '+p.kw+' '+(NX_CATS.find(c=>c[0]===p.cat)||[])[1]);
+   let score=0;terms.forEach(t=>{if(nxNorm(p.title).includes(t))score+=3;else if(hay.includes(t))score+=1});
+   return{id,p,score}})
+  .filter(r=>r.score>=terms.length).sort((a,b)=>b.score-a.score).slice(0,12)}
+function nxRender(keepScroll){const root=$('settingsRoot');if(!root)return;
+ const main=root.querySelector('.nx-main');const scroll=keepScroll&&main?main.scrollTop:0;
+ const u=nxCurrentUser();const page=NX_PAGES[nxPage]||NX_PAGES.home;
+ const searching=nxQuery.trim().length>0;
+ let content;
+ if(searching){const res=nxSearchResults(nxQuery);
+  content=`<h1>Resultados para “${nxEsc(nxQuery)}”</h1>`+(res.length?nxCard(res.map(r=>
+   nxLink(r.p.icon,r.p.title,nxCatPage(r.p.cat),r.id)).join('')):nxMsgHtml()+nxCard(nxNote('Nenhuma configuração encontrada. Tente outra palavra, por exemplo “senha”, “papel de parede” ou “bateria”.')))}
+ else content=page.render();
+ root.innerHTML=`<div class="nx-layout">
+  <aside class="nx-side">
+   <button class="nx-profile" data-nav="accounts"><img src="${u.photo||defaultAvatar()}" alt=""><span><b>${nxEsc(u.name)}</b><span>Conta local</span></span></button>
+   <div class="nx-searchbox">${nxIcon('search')}<input id="nxSearch" type="text" placeholder="Localizar uma configuração" value="${nxEsc(nxQuery)}" autocomplete="off" aria-label="Localizar uma configuração"></div>
+   <nav class="nx-nav" aria-label="Categorias de configurações">
+    <button data-nav="home" class="${nxPage==='home'&&!searching?'on':''}">${nxIcon('home')}Início</button>
+    ${NX_CATS.map(c=>`<button data-nav="${c[0]}" class="${page.cat===c[0]&&!searching?'on':''}">${nxIcon(c[2])}${c[1]}</button>`).join('')}
+   </nav>
+  </aside>
+  <main class="nx-main">${content}</main>
+ </div>`;
+ const nm=root.querySelector('.nx-main');if(nm)nm.scrollTop=scroll;
+ const si=$('nxSearch');if(si&&searching&&document.activeElement!==si&&nxKeepSearchFocus){si.focus();si.setSelectionRange(si.value.length,si.value.length)}
+ nxAfterRender()}
+let nxKeepSearchFocus=false;
+function nxGo(page){nxPage=NX_PAGES[page]?page:'home';nxQuery='';nxKeepSearchFocus=false;nxRender();nxLoadAsync()}
+function nxAfterRender(){
+ if(nxPage==='sys-power'&&navigator.getBattery&&!nxAsync.battery){navigator.getBattery().then(b=>{nxAsync.battery=b;b.onlevelchange=b.onchargingchange=()=>{if(nxPage==='sys-power')nxRender(true)};if(nxPage==='sys-power')nxRender(true)}).catch(()=>{})}
+ if(nxPage==='sys-storage'&&navigator.storage&&navigator.storage.estimate&&!nxAsync.storage){navigator.storage.estimate().then(e=>{nxAsync.storage=e;if(nxPage==='sys-storage')nxRender(true)}).catch(()=>{})}
+ if(nxPage==='privacy'&&navigator.permissions&&!nxAsync.perms){nxAsync.perms={};
+  ['notifications','clipboard-read'].forEach(name=>{try{navigator.permissions.query({name}).then(r=>{nxAsync.perms[name]=r.state;if(nxPage==='privacy')nxRender(true)}).catch(()=>{})}catch(e){}})}
+}
+function nxLoadAsync(){nxAfterRender()}
+function nxRefresh(keep){saveSettings();applySettings();nxRender(keep!==false)}
+function nxDownscale(file,max,cb){const img=new Image();const url=URL.createObjectURL(file);
+ img.onload=()=>{const scale=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  cb(c.toDataURL('image/jpeg',.85))};
+ img.onerror=()=>{URL.revokeObjectURL(url);nxSetMsg('Não foi possível ler essa imagem.',true);nxRender(true)};
+ img.src=url}
+async function nxSetCredential(user,value,isPin){
+ if(isPin&&!/^\d{4,6}$/.test(value))return 'O PIN precisa ter de 4 a 6 números.';
+ if(!isPin&&value.length<4)return 'A senha precisa ter pelo menos 4 caracteres.';
+ const h=await makePasswordHash(value);user.passwordHash=h.hash;user.passwordSalt=h.salt;user.noPassword=false;user.pin=!!isPin;delete user.password;return ''}
+async function nxAction(action,el){
+ const done=(m,err)=>{nxSetMsg(m,err);nxRender(true)};
+ switch(action){
+ case 'lock-now':nxLockNow();break;
+ case 'restart':location.reload();break;
+ case 'power-off':nxPowerOff();break;
+ case 'fullscreen':try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();done('Tela cheia '+(document.fullscreenElement?'ativada.':'desativada.'))}catch(e){done('O navegador não permitiu a tela cheia aqui.',true)}break;
+ case 'test-sound':if(S.muted){done('O NEXUS está silenciado. Desative “Silenciar” para ouvir o teste.',true)}else{nxBeep();done('Som de teste reproduzido no volume de '+S.volume+'%.')}break;
+ case 'notif-permission':if('Notification' in window){const p=await Notification.requestPermission();done(p==='granted'?'Notificações permitidas pelo navegador.':'Permissão não concedida ('+p+').',p!=='granted')}break;
+ case 'notif-test':nxNotify('NEXUS Linux','Notificação de teste das Configurações.');done(S.dnd?'O modo Não perturbe está ativo; o aviso apareceu só aqui dentro.':'Notificação de teste enviada.');break;
+ case 'clear-wallpaper':localStorage.removeItem('nexusWallpaper');S.animatedWall=false;setWallpaper('');$('wall').style.backgroundImage='';nxRefresh();done('Papel de parede personalizado removido.');break;
+ case 'close-apps':document.querySelectorAll('.app').forEach(a=>{if(a.id!=='settings')a.style.display='none'});done('Aplicativos fechados (as Configurações continuam abertas).');break;
+ case 'export-backup':{const data={app:'NEXUS Linux',version:NX_VERSION,exportedAt:new Date().toISOString(),settings:S,profiles,wallpaper:localStorage.getItem('nexusWallpaper')||''};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='nexus-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  done('Backup exportado. Guarde o arquivo em local seguro.')}break;
+ case 'import-backup':$('nxImportInput').click();break;
+ case 'reset-settings':S={...NX_DEFAULTS};localStorage.removeItem('nexusWallpaper');$('wall').style.backgroundImage='';nxRefresh();done('Configurações redefinidas para o padrão. As contas foram mantidas.');break;
+ case 'factory-ask':nxConfirm='factory';nxRender(true);done('Toque em “Confirmar apagamento” para apagar contas e configurações deste navegador.',true);break;
+ case 'factory-reset':['nexusProfiles','nexusSetupComplete','nexusWallpaper','nexusSettings2','nexusOpenApps'].forEach(k=>localStorage.removeItem(k));location.reload();break;
+ case 'clip-copy':{const v=$('nxClipText').value;S.clipText=S.clipHistory?v:'';saveSettings();
+  try{await navigator.clipboard.writeText(v);done('Texto copiado para a área de transferência do aparelho.')}
+  catch(e){done('O navegador bloqueou a cópia automática. Selecione o texto e copie manualmente.',true)}}break;
+ case 'clip-paste':try{const v=await navigator.clipboard.readText();$('nxClipText').value=v;if(S.clipHistory){S.clipText=v;saveSettings()}done('Texto colado da área de transferência.')}
+  catch(e){done('O navegador não permitiu ler a área de transferência. Autorize o acesso e tente de novo.',true)}break;
+ case 'rename-device':S.deviceName=$('nxDeviceName').value.trim()||'NEXUS Android';nxRefresh();done('Nome do dispositivo atualizado para “'+nxEsc(S.deviceName)+'”.');break;
+ case 'pick-wallpaper':$('nxWallInput').click();break;
+ case 'set-wallpaper':{const w=NX_WALLS.find(x=>x[0]===el.dataset.wall);S.animatedWall=false;
+  if(!w||w[0]==='default'){localStorage.removeItem('nexusWallpaper');$('wall').style.backgroundImage='';document.body.classList.remove('animated')}
+  else setWallpaper(w[2]);
+  nxRefresh();done('Plano de fundo atualizado.')}break;
+ case 'set-accent':S.accent=el.dataset.color;nxRefresh();break;
+ case 'goto-colors':nxGo('per-colors');break;
+ case 'goto-wallpaper':nxGo('per-wallpaper');break;
+ case 'goto-access':nxGo('access');break;
+ case 'goto-storage':nxGo('sys-storage');break;
+ case 'goto-notifications':nxGo('sys-notifications');break;
+ case 'goto-accounts':nxGo('accounts');break;
+ case 'goto-recovery':nxGo('sys-recovery');break;
+ case 'open-start':$('settings').style.display='none';$('start').style.display='block';break;
+ case 'open-app':openApp(el.dataset.app);break;
+ case 'bt-scan':try{const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
+   S.lastBluetooth=d.name||'Dispositivo sem nome';S.bluetooth=true;nxRefresh();done('Dispositivo escolhido: '+nxEsc(S.lastBluetooth)+'.')}
+  catch(e){done('Nenhum dispositivo foi escolhido ou o Bluetooth do aparelho está desligado.',true)}break;
+ case 'bt-forget':S.lastBluetooth='';nxRefresh();done('Dispositivo esquecido no NEXUS.');break;
+ case 'net-test':case 'update-check':{const t0=performance.now();
+  if(location.protocol.startsWith('http')){try{await fetch(location.href,{method:'HEAD',cache:'no-store'});
+    const ms=Math.round(performance.now()-t0);
+    if(action==='update-check'){S.lastUpdateCheck=new Date().toISOString();nxRefresh();done('Verificação concluída: a página publicada respondeu em '+ms+' ms. Você está na versão '+NX_VERSION+' das Configurações.')}
+    else done('Conexão funcionando: este site respondeu em '+ms+' ms.')}
+   catch(e){done('Não foi possível alcançar o site agora. Verifique sua conexão.',true)}}
+  else{if(action==='update-check'){S.lastUpdateCheck=new Date().toISOString();nxRefresh();done('Você está abrindo o NEXUS por arquivo local, então não há servidor para verificar. Versão das Configurações: '+NX_VERSION+'.')}
+   else done(navigator.onLine?'O aparelho está online (arquivo local, sem servidor para testar).':'O aparelho está offline.',!navigator.onLine)}}break;
+ case 'gamepad-check':{const pads=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];
+  done(pads.length?'Controle detectado: '+pads.map(p=>nxEsc(p.id)).join(', '):'Nenhum controle detectado. Conecte e aperte um botão do controle.',!pads.length);nxRender(true)}break;
+ case 'geo':if(!navigator.geolocation){done('Localização indisponível neste navegador.',true);break}
+  done('Solicitando localização ao navegador…');
+  navigator.geolocation.getCurrentPosition(p=>done('Localização obtida: '+p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4)+' (precisão ≈ '+Math.round(p.coords.accuracy)+' m). Nada foi salvo.'),
+   ()=>done('Localização não autorizada ou indisponível.',true),{timeout:10000});break;
+ /* contas */
+ case 'acct-select':nxAcctSel=+el.dataset.index;nxConfirm=null;nxSetMsg('');nxRender(true);break;
+ case 'acct-rename':{const name=$('nxAcctName').value.trim();if(!name){done('Digite um nome para a conta.',true);break}
+  profiles[nxAcctSel].name=name;saveProfiles();renderSelectedProfile();done('Nome atualizado para “'+nxEsc(name)+'”.')}break;
+ case 'acct-photo':photoTarget=nxAcctSel;$('nxPhotoInput').click();break;
+ case 'acct-use':selectedProfile=nxAcctSel;renderSelectedProfile();done('Esta conta será a selecionada na tela de login.');break;
+ case 'acct-add-open':nxConfirm='add';nxRender(true);break;
+ case 'acct-cancel':nxConfirm=null;nxSetMsg('');nxRender(true);break;
+ case 'acct-add':{if(profiles.length>=5){done('O limite é de 5 usuários.',true);break}
+  const name=$('nxNewName').value.trim()||'Novo usuário';const pass=$('nxNewPass').value;const isPin=$('nxNewIsPin').checked;
+  const user={name,photo:'',noPassword:!pass,passwordHash:'',passwordSalt:'',pin:false};
+  if(pass){const err=await nxSetCredential(user,pass,isPin);if(err){done(err,true);break}}
+  profiles.push(user);nxAcctSel=profiles.length-1;nxConfirm=null;saveProfiles();renderSelectedProfile();
+  done('Conta “'+nxEsc(name)+'” criada. Ela já aparece na tela de login.')}break;
+ case 'acct-pass-open':nxConfirm='password';nxRender(true);break;
+ case 'acct-pass-save':{const p1=$('nxPass1').value,p2=$('nxPass2').value,isPin=$('nxPassIsPin').checked;
+  if(p1!==p2){done('A confirmação não coincide.',true);break}
+  const err=await nxSetCredential(profiles[nxAcctSel],p1,isPin);if(err){done(err,true);break}
+  nxConfirm=null;saveProfiles();renderSelectedProfile();
+  done((isPin?'PIN':'Senha')+' atualizado(a) para “'+nxEsc(profiles[nxAcctSel].name)+'”.')}break;
+ case 'acct-pass-remove':{const u=profiles[nxAcctSel];u.noPassword=true;u.passwordHash='';u.passwordSalt='';u.pin=false;delete u.password;
+  saveProfiles();renderSelectedProfile();done('Senha/PIN removido. Esta conta entrará sem credencial.')}break;
+ case 'acct-remove-ask':nxConfirm='remove';nxRender(true);done('Confirme a remoção tocando em “Confirmar remoção”.',true);break;
+ case 'acct-remove':{if(profiles.length<=1){done('É preciso manter pelo menos uma conta.',true);break}
+  const removed=profiles.splice(nxAcctSel,1)[0];
+  if(selectedProfile>=profiles.length)selectedProfile=0;
+  nxAcctSel=selectedProfile;nxConfirm=null;saveProfiles();renderSelectedProfile();
+  done('Conta “'+nxEsc(removed.name)+'” removida.')}break;
+ }
+}
+/* eventos e inicialização */
+(function nxInit(){
+ const root=$('settingsRoot');if(!root)return;
+ root.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-nav]');
+  if(nav){nxSetMsg('');nxConfirm=null;nxGo(nav.dataset.nav);return}
+  const tg=e.target.closest('[data-toggle]');
+  if(tg){const k=tg.dataset.toggle;S[k]=!S[k];
+   if(k==='gameMode')S.dnd=S[k];
+   if(k==='animatedWall'&&S[k])document.body.classList.add('animated');
+   nxSetMsg('');nxRefresh();return}
+  const seg=e.target.closest('[data-seg]');
+  if(seg){const k=seg.dataset.seg;let v=seg.dataset.value;
+   if(k==='clock24')v=(v==='true');
+   S[k]=v;nxSetMsg('');nxRefresh();return}
+  const act=e.target.closest('[data-action]');
+  if(act)nxAction(act.dataset.action,act);
+ });
+ root.addEventListener('input',e=>{
+  if(e.target.id==='nxSearch'){nxQuery=e.target.value;nxKeepSearchFocus=true;nxRender();return}
+  const r=e.target.closest('[data-range]');
+  if(r){const k=r.dataset.range;S[k]=+r.value;saveSettings();applySettings();
+   const lab=root.querySelector(`[data-valfor="${k}"]`);
+   if(lab)lab.textContent=r.value+(k==='blur'||k==='fontSize'?'px':'%');}
+ });
+ root.addEventListener('change',e=>{
+  const sel=e.target.closest('[data-set]');
+  if(sel){let v=sel.value;const k=sel.dataset.set;
+   if(k==='screenTimeout')v=+v;
+   S[k]=v;nxSetMsg('');nxRefresh()}
+ });
+ $('nxWallInput').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  nxDownscale(f,1600,data=>{S.animatedWall=false;setWallpaper(data);nxRefresh();nxSetMsg('Plano de fundo atualizado com a sua imagem.');nxRender(true)})});
+ $('nxPhotoInput').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  nxDownscale(f,256,data=>{profiles[photoTarget].photo=data;saveProfiles();renderSelectedProfile();nxSetMsg('Foto de perfil atualizada.');nxRender(true)})});
+ $('nxImportInput').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);
+    if(!data||!Array.isArray(data.profiles)||!data.profiles.length)throw new Error('formato');
+    profiles=data.profiles.slice(0,5);selectedProfile=0;nxAcctSel=0;saveProfiles();
+    if(data.settings&&typeof data.settings==='object'){S={...NX_DEFAULTS,...data.settings};saveSettings()}
+    if(data.wallpaper)setWallpaper(data.wallpaper);
+    localStorage.setItem('nexusSetupComplete','yes');renderSelectedProfile();applySettings();nxRender(true);
+    nxSetMsg('Backup importado: '+profiles.length+' conta(s) restaurada(s).');nxRender(true)}
+   catch(err){nxSetMsg('Arquivo de backup inválido. Nada foi alterado.',true);nxRender(true)}};
+  reader.readAsText(f)});
+ /* lembrar aplicativos abertos */
+ const nxSaveOpen=()=>{if(!S.rememberApps)return;
+  const open=[...document.querySelectorAll('.app')].filter(a=>a.style.display==='block').map(a=>a.id);
+  try{localStorage.setItem('nexusOpenApps',JSON.stringify(open))}catch(e){}};
+ const _openApp=openApp;
+ openApp=function(id){_openApp(id);if(id==='settings'){nxRender(true);nxLoadAsync()}nxSaveOpen()};
+ document.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',()=>setTimeout(nxSaveOpen,0)));
+ if(S.rememberApps&&localStorage.getItem('nexusSetupComplete')){
+  try{(JSON.parse(localStorage.getItem('nexusOpenApps'))||[]).forEach(id=>{if($(id))$(id).style.display='block'})}catch(e){}}
+ /* maximizar com toque duplo no título */
+ document.querySelectorAll('.apphead').forEach(h=>h.addEventListener('dblclick',()=>{
+  if(S.snapWindows)h.closest('.app').classList.toggle('nx-max')}));
+ const maxBtn=$('nxMaxBtn');if(maxBtn)maxBtn.onclick=()=>$('settings').classList.toggle('nx-max');
+ const minBtn=$('nxMinBtn');if(minBtn)minBtn.onclick=()=>{$('settings').style.display='none';nxSaveOpen()};
+ window.addEventListener('online',()=>{if(nxPage==='network')nxRender(true);nxNotify('NEXUS Linux','Conexão restabelecida.')});
+ window.addEventListener('offline',()=>{if(nxPage==='network')nxRender(true);nxNotify('NEXUS Linux','Você ficou offline.')});
+ applySettings();nxRender();
+ if(S.autoUpdate&&!S.dataSaver&&navigator.onLine&&location.protocol.startsWith('http')){
+  S.lastUpdateCheck=new Date().toISOString();saveSettings()}
+})();
+
 </script>
 </body></html>
