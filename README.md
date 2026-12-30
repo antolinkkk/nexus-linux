@@ -26,3 +26,14 @@ Tudo continua em um único arquivo `index.html`, sem bibliotecas externas, com c
 - Barra de tarefas estilo Windows 11: clima/período à esquerda, Iniciar, caixa **Pesquisar** funcional (aplicativos e configurações), Arquivos sempre fixado, Configurações, Navegador e relógio/data à direita, com indicador de aplicativo aberto.
 - Explorador de Arquivos "Este PC": barra de endereço e busca, ferramentas (Novo, Importar, Renomear, Excluir, Classificar, Visualizar, Opções), pastas Downloads/Documentos/Imagens/Música/Vídeos, Interno (C:) com armazenamento estimado do navegador e pastas virtuais salvas no aparelho.
 - Visual sólido estilo Windows 11, sem vidro líquido e sem papel de fundo animado.
+
+## Aprimoramento Windows 11
+
+- Menu Iniciar estilo Windows 11: busca, Fixados, Recomendados, Todos os aplicativos, usuário e liga/desliga (bloquear, reiniciar, desligar).
+- Janelas com minimizar, maximizar/restaurar e fechar (vermelho), arrastar, redimensionar, encaixe nas bordas (snap), foco e cascata.
+- Área de trabalho com Este PC, Arquivos, Configurações, Navegador, Terminal, Lixeira funcional e Sobre — ícones desenhados, sem emojis.
+- Painel de calendário e notificações ao tocar no relógio; configurações rápidas (Wi-Fi, Bluetooth, Não perturbe, luz noturna, modo de jogo, economia de energia, brilho e volume do ambiente NEXUS) ao tocar nos ícones de status.
+- Tela de bloqueio e login refinados, com mostrar/ocultar senha e opções de entrada.
+- Terminal com comandos de demonstração (ajuda, echo, data, hora, neofetch, abrir, papel nexus1/nexus2), Navegador com barra de endereço e atalhos, Sobre detalhado.
+- Menu de contexto na área de trabalho e na barra de tarefas; atalhos Meta (Iniciar), Alt+Tab e Alt+F4.
+- Visual sólido, sem Liquid Glass e sem papel de fundo animado. Planos de fundo padrão Nexus 1 e Nexus 2.
