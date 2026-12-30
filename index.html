@@ -607,7 +607,7 @@ function nxSeg(key,opts){return '<span class="nx-seg">'+opts.map(o=>`<button dat
 function nxBtn(action,label,cls,extra){return `<button class="nx-btn ${cls||''}" data-action="${action}" ${extra||''}>${label}</button>`}
 function nxCard(inner){return `<div class="nx-card">${inner}</div>`}
 function nxNote(t){return `<div class="nx-note">${t}</div>`}
-const NX_WALLS=[['default','Padrão NEXUS',''],['blue','Azul Windows','linear-gradient(135deg,#07142f,#087be9)'],['purple','Roxo','linear-gradient(135deg,#190b43,#a44bda)'],['green','Verde','linear-gradient(135deg,#052c2b,#16a78d)'],['sunset','Pôr do sol','linear-gradient(135deg,#47153f,#ef8c42)'],['graphite','Grafite','linear-gradient(135deg,#101216,#3a4152)'],['rose','Rosa','linear-gradient(135deg,#3d0a2e,#e75480)']];
+const NX_WALLS=[['nexus1','Nexus 1','data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201920%201200%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2262%25%22%20cy%3D%2242%25%22%20r%3D%2285%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230b3d91%22%2F%3E%3Cstop%20offset%3D%2245%25%22%20stop-color%3D%22%2307275e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2304122e%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237fd4ff%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%231e90ff%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230b3d91%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230a2a5e%22%2F%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%232fa8ff%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23bfe9ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221920%22%20height%3D%221200%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M620%20980%20C760%20620%20980%20300%201280%20210%20C1560%20130%201760%20260%201830%20520%20C1890%20760%201720%201010%201420%201080%20C1120%201150%20760%201120%20620%20980Z%22%20fill%3D%22url%28%23a%29%22%20opacity%3D%22.55%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M700%20950%20C830%20640%201030%20360%201300%20275%20C1540%20200%201700%20310%201760%20530%20C1815%20735%201670%20945%201410%201010%20C1150%201075%20820%201060%20700%20950Z%22%20fill%3D%22url%28%23b%29%22%20opacity%3D%22.5%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M790%20915%20C900%20660%201070%20425%201310%20345%20C1510%20278%201640%20370%201690%20545%20C1735%20710%201615%20880%201400%20940%20C1185%201000%20880%20995%20790%20915Z%22%20fill%3D%22%230d4fb8%22%20opacity%3D%22.65%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M880%20875%20C970%20680%201110%20490%201315%20425%20C1475%20375%201575%20445%201615%20560%20C1650%20690%201555%20820%201390%20870%20C1225%20920%20950%20920%20880%20875Z%22%20fill%3D%22%232fa8ff%22%20opacity%3D%22.55%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M620%20980%20C760%20620%20980%20300%201280%20210%22%20stroke%3D%22%23bfe9ff%22%20stroke-width%3D%226%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M700%20950%20C830%20640%201030%20360%201300%20275%22%20stroke%3D%22%23dff4ff%22%20stroke-width%3D%224%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M790%20915%20C900%20660%201070%20425%201310%20345%22%20stroke%3D%22%239fdcff%22%20stroke-width%3D%224%22%20opacity%3D%22.65%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E'],['nexus2','Nexus 2','linear-gradient(135deg,#07152f,#0a3d91)'],['blue','Azul Windows','linear-gradient(135deg,#07142f,#087be9)'],['purple','Roxo','linear-gradient(135deg,#190b43,#a44bda)'],['green','Verde','linear-gradient(135deg,#052c2b,#16a78d)'],['sunset','Pôr do sol','linear-gradient(135deg,#47153f,#ef8c42)'],['graphite','Grafite','linear-gradient(135deg,#101216,#3a4152)'],['rose','Rosa','linear-gradient(135deg,#3d0a2e,#e75480)']];
 const NX_ACCENTS=['#39aaff','#0067c0','#8764b8','#e74856','#ff8c00','#107c10','#038387','#ca5010'];
 const NX_CATS=[
 ['system','Sistema','system','Tela, som, notificações, energia'],
@@ -714,7 +714,7 @@ function nxWallButtons(action,current){return '<div class="nx-walls">'+NX_WALLS.
  const style=w[2]?`background:${w[2]}`:'background:linear-gradient(135deg,#07152f,#0a3d91)';
  const on=current===w[0]||(w[2]&&current===w[2]);
  return `<button class="nx-wall${on?' on':''}" style="${style}" data-action="${action}" data-wall="${nxEsc(w[0])}" aria-label="${w[1]}"><span>${w[1]}</span></button>`}).join('')+'</div>'}
-function nxPerWallpaper(){const cur=localStorage.getItem('nexusWallpaper')||'default';
+function nxPerWallpaper(){const cur=localStorage.getItem('nexusWallpaper')||'nexus2';
  const isCustom=cur.startsWith('data:');
  return `<h1>Plano de fundo</h1>${nxMsgHtml()}${nxCard(
  nxRow('image','Imagem do aparelho',isCustom?'Você está usando uma imagem personalizada':'Escolha uma foto para a área de trabalho',nxBtn('pick-wallpaper','Selecionar imagem'))+
@@ -731,7 +731,7 @@ function nxPerColors(){return `<h1>Cores</h1>${nxMsgHtml()}${nxCard(
 function nxPerLock(){return `<h1>Tela de bloqueio</h1>${nxMsgHtml()}${nxCard(
  nxRow('clock','Mostrar relógio','Relógio grande na tela de bloqueio',nxToggle('lockClock'))+
  nxRow('clock','Mostrar data','Data abaixo do relógio',nxToggle('lockDate'))+
- nxRow('image','Imagem de bloqueio','Padrão, igual ao desktop ou um gradiente',nxSelect('lockWall',[['default','Padrão NEXUS'],['same','Igual ao plano de fundo'],...NX_WALLS.filter(w=>w[2]).map(w=>[w[2],w[1]])]))+
+ nxRow('image','Imagem de bloqueio','Padrão, igual ao desktop ou um gradiente',nxSelect('lockWall',[['default','Nexus 2 (padrão)'],['same','Igual ao plano de fundo'],...NX_WALLS.filter(w=>w[2]).map(w=>[w[2],w[1]])]))+
  nxRow('lock','Testar tela de bloqueio','Bloqueia agora para você ver o resultado',nxBtn('lock-now','Bloquear')))}
  ${nxNote('A tela de bloqueio e o login continuam os mesmos; aqui você só ajusta a aparência e o que aparece nela.')}`}
 function nxPerTaskbar(){return `<h1>Barra de tarefas</h1>${nxMsgHtml()}${nxCard(
@@ -946,7 +946,7 @@ async function nxAction(action,el){
  case 'rename-device':S.deviceName=$('nxDeviceName').value.trim()||'NEXUS Android';nxRefresh();done('Nome do dispositivo atualizado para “'+nxEsc(S.deviceName)+'”.');break;
  case 'pick-wallpaper':$('nxWallInput').click();break;
  case 'set-wallpaper':{const w=NX_WALLS.find(x=>x[0]===el.dataset.wall);S.animatedWall=false;
-  if(!w||w[0]==='default'){localStorage.removeItem('nexusWallpaper');$('wall').style.backgroundImage='';document.body.classList.remove('animated')}
+  if(!w){localStorage.removeItem('nexusWallpaper');$('wall').style.backgroundImage='';document.body.classList.remove('animated')}
   else setWallpaper(w[2]);
   nxRefresh();done('Plano de fundo atualizado.')}break;
  case 'set-accent':S.accent=el.dataset.color;nxRefresh();break;
