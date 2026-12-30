@@ -11,7 +11,7 @@ Baixe o arquivo `index.html` e abra no navegador do celular, ou sirva a pasta co
 
 ## Configurações 2.0
 
-Reconstrução da seção Configurações inspirada no Windows 11, com visual Liquid Glass:
+Reconstrução da seção Configurações inspirada no Windows 11, com superfícies sólidas no estilo do Windows:
 
 - Página inicial com perfil, busca com sinônimos e 11 categorias navegáveis.
 - Sistema: Tela, Som, Notificações, Energia e bateria, Armazenamento, Multitarefa, Recuperação (backup/restauração), Área de transferência e Informações do sistema.
@@ -20,3 +20,9 @@ Reconstrução da seção Configurações inspirada no Windows 11, com visual Li
 - Bluetooth, Rede, Aplicativos, Hora e idioma, Jogos, Acessibilidade, Privacidade e segurança e Windows Update com estado real do navegador quando disponível, sem fingir controlar recursos nativos do Android.
 
 Tudo continua em um único arquivo `index.html`, sem bibliotecas externas, com configurações salvas no próprio aparelho (`localStorage`).
+
+## Barra de tarefas e Arquivos
+
+- Barra de tarefas estilo Windows 11: clima/período à esquerda, Iniciar, caixa **Pesquisar** funcional (aplicativos e configurações), Arquivos sempre fixado, Configurações, Navegador e relógio/data à direita, com indicador de aplicativo aberto.
+- Explorador de Arquivos "Este PC": barra de endereço e busca, ferramentas (Novo, Importar, Renomear, Excluir, Classificar, Visualizar, Opções), pastas Downloads/Documentos/Imagens/Música/Vídeos, Interno (C:) com armazenamento estimado do navegador e pastas virtuais salvas no aparelho.
+- Visual sólido estilo Windows 11, sem vidro líquido e sem papel de fundo animado.
