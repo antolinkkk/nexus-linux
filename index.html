@@ -522,6 +522,17 @@ body.nx-light #files .ex-bar{background:#e5e5e5;border-color:rgba(0,0,0,.2)}
 .app.win-focused{border-color:rgba(255,255,255,.22)}
 body.nx-light .app.win-focused{border-color:rgba(0,0,0,.2)}
 </style>
+<style>
+/* Polimento final de fidelidade Windows 11 */
+.window,.win{border-radius:10px;box-shadow:0 18px 50px #00000073,0 2px 10px #00000059}
+.titlebar,.win-title,.window-title{min-height:40px}
+.taskbar,#taskbar{box-shadow:0 -1px 0 #ffffff14}
+#startMenu,.start-menu{border-radius:14px;box-shadow:0 24px 70px #00000080}
+.nx-card{border-radius:10px}
+button{transition:background-color .12s ease,transform .12s ease}
+button:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
 </head>
 <body>
 <div id="wall"></div>
@@ -3146,4 +3157,67 @@ window.__nexus2h={openTaskView:openTaskView,renderWidgets:renderWidgets,applyLay
 })();
 </script>
 
+<style>
+/* Miniaturas mais fiéis (Visão de Tarefas / Alt+Tab) */
+.w2-win-card .thumb{position:relative;overflow:hidden;background:linear-gradient(180deg,#2b2b2b 0 22px,#1b3a6b 22px,#0d4fb8);box-shadow:inset 0 0 0 1px #ffffff2a}
+.w2-win-card .thumb::before{content:"—  □  ✕";position:absolute;top:3px;right:8px;font-size:10px;letter-spacing:3px;color:#d8d8d8}
+.w2-win-card .thumb::after{content:"";position:absolute;left:0;top:22px;bottom:0;width:26%;background:linear-gradient(180deg,#ffffff14,#ffffff05);border-right:1px solid #ffffff1f}
+#nxSaver{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#fff;background:radial-gradient(90% 90% at 62% 40%,#0d4fb8 0%,#07275e 48%,#04122e 100%);cursor:pointer;text-align:center}
+#nxSaver.on{display:flex}
+#nxSaver .t{font-size:clamp(56px,14vw,120px);font-weight:200;line-height:1;text-shadow:0 4px 30px #0009}
+#nxSaver .d{font-size:clamp(16px,3.4vw,24px);opacity:.92}
+#nxSaver .h{margin-top:26px;font-size:13px;opacity:.65}
+</style>
+<script>
+(function(){
+ 'use strict';
+ function cfg(){try{return JSON.parse(localStorage.getItem('nexusScreensaver')||'{}')}catch(e){return{}}}
+ function save(c){try{localStorage.setItem('nexusScreensaver',JSON.stringify(c))}catch(e){}}
+ var saver=document.createElement('div');saver.id='nxSaver';
+ saver.innerHTML='<div class="t"></div><div class="d"></div><div class="h">Toque para voltar ao NEXUS</div>';
+ document.body.appendChild(saver);
+ var timer=null,active=false;
+ function desktopVisible(){var d=document.getElementById('desktop');return d&&getComputedStyle(d).display!=='none'}
+ function tick(){
+   var now=new Date(),c={};
+   try{c=JSON.parse(localStorage.getItem('nexusSettings2')||'{}')}catch(e){}
+   var h=now.getHours(),hh=c.clock24===false?((h%12)||12):h;
+   saver.querySelector('.t').textContent=String(hh).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+   saver.querySelector('.d').textContent=now.toLocaleDateString(c.lang||'pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ }
+ function show(){if(active||!desktopVisible())return;active=true;tick();saver.classList.add('on');saver._int=setInterval(tick,1000)}
+ function hide(){if(!active)return;active=false;saver.classList.remove('on');clearInterval(saver._int);arm()}
+ function arm(){
+   clearTimeout(timer);var c=cfg();var min=c.minutes==null?3:Number(c.minutes);
+   if(!min)return;timer=setTimeout(show,min*60000);
+ }
+ ['pointerdown','pointermove','touchstart','keydown','wheel'].forEach(function(ev){
+   window.addEventListener(ev,function(){if(active){hide()}else{arm()}},{passive:true});
+ });
+ saver.addEventListener('click',hide);
+ window.__nxSaver={show:show,hide:hide,arm:arm,isActive:function(){return active}};
+ arm();
+ // Linha nas Configurações > Personalização > Tela de bloqueio
+ function inject(){
+   var heads=document.querySelectorAll('h1');var target=null;
+   heads.forEach(function(h){if(h.textContent.trim()==='Tela de bloqueio')target=h});
+   if(!target||document.getElementById('nxSaverRow'))return;
+   var card=target.parentElement.querySelector('.nx-card, .nxCard, [class*=card]');
+   if(!card)return;
+   var row=document.createElement('div');row.id='nxSaverRow';
+   row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-top:1px solid #ffffff1a';
+   var c=cfg();var min=c.minutes==null?3:Number(c.minutes);
+   row.innerHTML='<div><div style="font-weight:600">Protetor de tela</div><div style="opacity:.75;font-size:13px">Relógio em tela cheia após inatividade no desktop</div></div>';
+   var sel=document.createElement('select');
+   sel.style.cssText='min-height:40px;border-radius:8px;padding:6px 10px';
+   [[0,'Nunca'],[1,'1 minuto'],[3,'3 minutos'],[5,'5 minutos'],[10,'10 minutos']].forEach(function(o){
+     var op=document.createElement('option');op.value=o[0];op.textContent=o[1];if(o[0]===min)op.selected=true;sel.appendChild(op);
+   });
+   sel.addEventListener('change',function(){var cc=cfg();cc.minutes=Number(sel.value);save(cc);arm()});
+   row.appendChild(sel);card.appendChild(row);
+ }
+ new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
+ inject();
+})();
+</script>
 </body></html>

@@ -47,3 +47,9 @@ Tudo continua em um único arquivo `index.html`, sem bibliotecas externas, com c
 - Pesquisa da barra de tarefas agrupada em Aplicativos, Configurações e Arquivos, com navegação por setas.
 - Ícones da área de trabalho arrastáveis com posição salva e tamanhos grande/médio/pequeno no menu de contexto.
 - Sons da interface com opção de desligar em Configurações > Som; notificações resumidas na tela de bloqueio.
+
+## Rodada final de acabamento
+
+- Protetor de tela estilo Windows: relógio e data em tela cheia após inatividade no desktop (padrão 3 minutos; configurável em Configurações → Personalização → Tela de bloqueio → Protetor de tela, incluindo "Nunca"). Toque ou tecla volta ao NEXUS.
+- Miniaturas mais fiéis nos cartões da Visão de Tarefas e do Alt+Tab, com barra de título e lateral simuladas.
+- Polimento visual de janelas, menu Iniciar, barra de tarefas e cartões, mantendo superfícies sólidas sem Liquid Glass e sem fundo animado.
