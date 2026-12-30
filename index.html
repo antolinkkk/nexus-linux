@@ -699,7 +699,7 @@ $('fileinput').onchange=e=>{let files=[...e.target.files];$('filelist').innerHTM
 
 /* ===== NEXUS Configurações 2.0 ===== */
 const NX_VERSION='2.0';
-const NX_DEFAULTS={theme:'dark',accent:'#39aaff',blur:0,transparency:100,animatedWall:false,animations:true,lockWall:'default',lockClock:true,lockDate:true,clock24:true,lang:'pt-BR',font:'Segoe UI',fontSize:15,taskbarSize:'normal',taskbarAlign:'center',taskbarPos:'bottom',taskbarLabels:false,startSearch:true,startPinned:true,brightness:100,nightLight:false,textScale:100,volume:70,muted:false,notifSound:true,notifications:true,dnd:false,notifBadges:true,powerSaver:false,screenTimeout:0,rememberApps:false,snapWindows:true,clipHistory:false,bluetooth:false,wifi:true,dataSaver:false,gameMode:false,fps:false,highContrast:false,reduceMotion:false,bigTargets:false,colorFilter:'none',diagnostics:false,autoUpdate:true,lastUpdateCheck:'',deviceName:'NEXUS Android',lastBluetooth:'',clipText:''};
+const NX_DEFAULTS={theme:'dark',accent:'#39aaff',blur:0,transparency:100,animatedWall:false,animations:true,lockWall:'default',lockClock:true,lockDate:true,clock24:true,lang:'pt-BR',font:'Segoe UI',fontSize:15,taskbarSize:'normal',taskbarAlign:'center',taskbarPos:'bottom',taskbarLabels:false,startSearch:true,startPinned:true,brightness:100,nightLight:false,textScale:100,volume:70,muted:false,notifSound:true,uiSounds:true,notifications:true,dnd:false,notifBadges:true,powerSaver:false,screenTimeout:0,rememberApps:false,snapWindows:true,clipHistory:false,bluetooth:false,wifi:true,dataSaver:false,gameMode:false,fps:false,highContrast:false,reduceMotion:false,bigTargets:false,colorFilter:'none',diagnostics:false,autoUpdate:true,lastUpdateCheck:'',deviceName:'NEXUS Android',lastBluetooth:'',clipText:''};
 let S={...NX_DEFAULTS};
 try{const saved=JSON.parse(localStorage.getItem('nexusSettings2'));if(saved&&typeof saved==='object')S={...NX_DEFAULTS,...saved}}catch(e){}
 function saveSettings(){window.NXS=S;try{localStorage.setItem('nexusSettings2',JSON.stringify(S))}catch(e){nxToast('Não foi possível salvar as configurações neste navegador.')}}
@@ -1302,7 +1302,7 @@ async function nxAction(action,el){
    d.animate([
     {transform:'translate(0,0) scale(1)',opacity:1},
     {transform:'translate('+dx+'px,'+dy+'px) scale(0.2)',opacity:0}
-   ],{duration:900+Math.random()*1100,easing:'cubic-bezier(.2,.7,.3,1)',delay:Math.random()*350}).onfinish=(function(el){return function(){el.remove()}})(d);
+   ],{duration:900+Math.random()*1100,easing:'cubic-bezier(.2,.7,.3,1)',delay:Math.random()*350}).onfinish=(function(el){return function(){if(el.parentNode)el.parentNode.removeChild(el)}})(d);
   }
  }
  function dissolve(){
@@ -1655,7 +1655,7 @@ window.__winIco=ICO;
 /* ---------- sons sutis ---------- */
 var winAudio=null;
 function softBeep(freq){
- var s=settings();if(s.muted||s.notifSound===false)return;
+ var s=settings();if(s.muted||s.notifSound===false||s.uiSounds===false)return;
  try{
   winAudio=winAudio||new (window.AudioContext||window.webkitAudioContext)();
   if(winAudio.state==='suspended')winAudio.resume();
@@ -2466,4 +2466,684 @@ window.__win11={toggleStart:toggleStart,renderStart:renderStart,renderCalendar:r
 })();
 
 </script>
+<style>
+/* ===== NEXUS 2h: Widgets, Task View, Snap Layouts e polimento Windows 11 ===== */
+.w2-panel{position:fixed;z-index:900;background:var(--win-bg,#202020);color:var(--win-fg,#f3f3f3);border:1px solid var(--win-line,rgba(255,255,255,.12));border-radius:14px;box-shadow:0 24px 64px rgba(0,0,0,.6);padding:16px;display:none}
+.w2-panel.open{display:block;animation:w2in .22s ease}
+@keyframes w2in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.w2-reduce .w2-panel.open{animation:none}
+#w2Widgets{left:10px;bottom:calc(var(--tbh,58px) + 10px);width:min(380px,94vw);max-height:calc(100dvh - var(--tbh,58px) - 24px);overflow:auto}
+body.tb-top #w2Widgets{bottom:auto;top:calc(var(--tbh,58px) + 10px)}
+.w2-wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.w2-card{background:var(--win-bg2,#2b2b2b);border:1px solid var(--win-line,rgba(255,255,255,.12));border-radius:12px;padding:13px;min-height:92px}
+.w2-card h4{margin:0 0 6px;font-size:13px}.w2-card p{margin:0;font-size:12.5px;color:var(--win-sub,rgba(243,243,243,.72));line-height:1.45}
+.w2-card .big{font-size:26px;font-weight:600;color:var(--win-fg,#f3f3f3)}
+.w2-wide{grid-column:1/-1}
+.w2-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.w2-actions button,.w2-btn{background:var(--win-bg3,#333);color:var(--win-fg,#f3f3f3);border:1px solid var(--win-line,rgba(255,255,255,.12));border-radius:8px;padding:9px 12px;cursor:pointer;font:inherit;font-size:13px;min-height:40px}
+.w2-actions button:hover,.w2-btn:hover{background:var(--win-hover,rgba(255,255,255,.09))}
+.tb-left{cursor:pointer;border-radius:8px}.tb-left:hover{background:var(--win-hover,rgba(255,255,255,.09))}
+#w2TaskBtn{display:flex;align-items:center;justify-content:center}
+.w2-overlay{position:fixed;inset:0;z-index:950;background:rgba(10,14,24,.72);display:none;padding:22px 18px calc(var(--tbh,58px) + 22px);overflow:auto}
+.w2-overlay.open{display:block;animation:w2fade .2s ease}
+@keyframes w2fade{from{opacity:0}to{opacity:1}}
+body.w2-reduce .w2-overlay.open{animation:none}
+.w2-ov-title{color:#fff;font-size:20px;font-weight:600;margin:4px 0 16px}
+.w2-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.w2-win-card{background:var(--win-bg,#202020);color:var(--win-fg,#f3f3f3);border:2px solid transparent;border-radius:12px;padding:14px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:8px}
+.w2-win-card.sel{border-color:var(--win-accent,#4cc2ff)}
+.w2-win-card .hd{display:flex;align-items:center;gap:9px;font-weight:600}
+.w2-win-card .hd svg{width:26px;height:26px;flex:none}
+.w2-win-card .thumb{flex:1;border-radius:8px;background:linear-gradient(135deg,#0a2a5e,#0d4fb8);display:flex;align-items:center;justify-content:center;color:#cfe9ff;font-size:13px;padding:10px;text-align:center}
+.w2-win-card .row{display:flex;gap:7px}.w2-win-card .row button{flex:1}
+.w2-desks{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.w2-desk{background:var(--win-bg,#202020);color:var(--win-fg,#f3f3f3);border:2px solid transparent;border-radius:12px;padding:14px 18px;cursor:pointer;min-width:150px;text-align:left;font:inherit}
+.w2-desk.sel{border-color:var(--win-accent,#4cc2ff)}
+.w2-desk small{display:block;color:var(--win-sub,rgba(243,243,243,.72));margin-top:4px}
+#w2Snap{position:fixed;z-index:960;background:var(--win-bg,#202020);color:var(--win-fg,#f3f3f3);border:1px solid var(--win-line,rgba(255,255,255,.12));border-radius:12px;box-shadow:0 20px 54px rgba(0,0,0,.6);padding:12px;display:none;width:252px}
+#w2Snap.open{display:block;animation:w2in .18s ease}
+#w2Snap h4{margin:0 0 10px;font-size:13px}
+.w2-layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.w2-layout{background:var(--win-bg2,#2b2b2b);border:1px solid var(--win-line,rgba(255,255,255,.12));border-radius:8px;padding:7px;cursor:pointer}
+.w2-layout:hover{border-color:var(--win-accent,#4cc2ff)}
+.w2-layout .mini{position:relative;height:42px;background:#101828;border-radius:5px;overflow:hidden}
+.w2-layout .mini i{position:absolute;background:#4cc2ff;border:1px solid #0a2a5e;border-radius:2px}
+.w2-layout span{display:block;font-size:10.5px;margin-top:5px;color:var(--win-sub,rgba(243,243,243,.72));text-align:center}
+#w2Ctx{position:fixed;z-index:970;background:var(--win-bg,#202020);color:var(--win-fg,#f3f3f3);border:1px solid var(--win-line,rgba(255,255,255,.12));border-radius:10px;box-shadow:0 20px 54px rgba(0,0,0,.6);padding:5px;display:none;min-width:230px}
+#w2Ctx.open{display:block}
+#w2Ctx button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:10px 11px;border-radius:7px;cursor:pointer;font:inherit;font-size:13.5px;text-align:left;min-height:40px}
+#w2Ctx button:hover{background:var(--win-hover,rgba(255,255,255,.09))}
+#w2Ctx hr{border:0;border-top:1px solid var(--win-line,rgba(255,255,255,.12));margin:5px 4px}
+#w2Ctx .check{margin-left:auto;color:var(--win-accent,#4cc2ff)}
+#w2Props{left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,94vw);z-index:980}
+#w2Props.open{animation:none}
+#w2Props table{width:100%;border-collapse:collapse;font-size:13.5px}
+#w2Props td{padding:8px 4px;border-bottom:1px solid var(--win-line,rgba(255,255,255,.12));vertical-align:top}
+#w2Props td:first-child{color:var(--win-sub,rgba(243,243,243,.72));width:42%}
+.ex-tabs{display:flex;align-items:flex-end;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.ex-tabs::-webkit-scrollbar{display:none}
+.ex-tab2{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:8px 8px 0 0;padding:8px 10px;font-size:13px;white-space:nowrap;cursor:pointer;border:1px solid transparent;border-bottom:0;color:inherit;font-family:inherit}
+.ex-tab2.on{background:var(--win-bg2,#2b2b2b);border-color:var(--win-line,rgba(255,255,255,.12))}
+.ex-tab2 .x{border:0;background:none;color:inherit;cursor:pointer;border-radius:5px;padding:2px 6px;font-size:12px}
+.ex-tab2 .x:hover{background:#e81123;color:#fff}
+.ex-tab-add{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;padding:6px 10px;border-radius:8px}
+.ex-tab-add:hover{background:var(--win-hover,rgba(255,255,255,.09))}
+#shortcuts.w2-small{grid-template-rows:repeat(6,64px);grid-auto-columns:62px}
+#shortcuts.w2-small .desk-ico,#shortcuts.w2-small .desk-ico svg{width:30px;height:30px}
+#shortcuts.w2-large{grid-template-rows:repeat(5,112px);grid-auto-columns:100px}
+#shortcuts.w2-large .desk-ico,#shortcuts.w2-large .desk-ico svg{width:56px;height:56px}
+.shortcut.w2-drag{position:absolute;z-index:40;width:86px}
+.shortcut.w2-dragging{opacity:.85;z-index:60}
+.tb-group{padding:9px 12px 3px;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;opacity:.65}
+#tbResults button.sel{background:rgba(76,194,255,.22)}
+#tbResults mark{background:none;color:var(--win-accent,#4cc2ff);font-weight:700}
+#w2LockNotifs{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;width:min(420px,92vw);display:grid;gap:8px;z-index:5}
+.w2-lock-notif{background:rgba(24,24,24,.82);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 14px;font-size:13px;text-align:left}
+.w2-lock-notif b{display:block;margin-bottom:2px}
+.w2-lock-notif span{opacity:.78}
+@media(max-width:640px){.w2-cards{grid-template-columns:1fr 1fr}.w2-win-card{min-height:118px;padding:11px}}
+</style>
+<script>
+/* ===== NEXUS 2h: Widgets, Visão de Tarefas, Alt+Tab, Snap Layouts, abas do Explorador e mais ===== */
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function S(){try{return JSON.parse(localStorage.getItem('nexusSettings2'))||{}}catch(e){return{}}}
+function saveKey(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function loadKey(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function toast(m){try{window.nxToast?nxToast(m):null}catch(e){}}
+var TITLES={files:'Explorador de Arquivos',settings:'Configurações',browser:'Navegador',terminal:'Terminal',about:'Sobre o NEXUS Linux',recycle:'Lixeira'};
+function appIcon(id){try{return (window.__win11&&__win11.icons&&__win11.icons[id])||''}catch(e){return''}}
+function openWins(){return [].slice.call(document.querySelectorAll('.app')).filter(function(a){return a.style.display==='block'})}
+function allWins(){return [].slice.call(document.querySelectorAll('.app'))}
+function focusApp(id){var el=$(id);if(!el)return;el.style.display='block';if(window.__win&&__win.focus)__win.focus(el);try{tbSync()}catch(e){}}
+function openApp2(id){if(window.__win&&__win.open)__win.open(id);else focusApp(id)}
+function tbH(){var tb=$('taskbar');return tb?tb.offsetHeight||58:58}
+function reduceMotion(){var s=S();return s.reduceMotion||s.animations===false}
+function syncReduce(){document.body.classList.toggle('w2-reduce',!!reduceMotion())}
+syncReduce();setInterval(syncReduce,1500);
+
+/* ---------- sons da interface (respeita volume/mudo e a opção nova) ---------- */
+var audio=null;
+function beep(freq,dur){
+ var s=S();if(s.muted||s.uiSounds===false)return;
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  var o=audio.createOscillator(),g=audio.createGain();
+  o.frequency.value=freq;o.type='sine';
+  g.gain.value=Math.max(0,Math.min(1,(s.volume==null?70:s.volume)/100))*.05;
+  o.connect(g);g.connect(audio.destination);o.start();
+  g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+(dur||.18));
+  o.stop(audio.currentTime+(dur||.18)+.03);
+ }catch(e){}
+}
+if(window.__win){
+ var _min=__win.min,_close=__win.close;
+ __win.min=function(id){beep(440,.14);return _min(id)};
+ __win.close=function(id){beep(392,.16);return _close(id)};
+}
+
+/* ---------- painéis genéricos ---------- */
+function mkPanel(id,cls,html){var d=document.createElement('div');d.id=id;d.className=cls;d.innerHTML=html||'';document.body.appendChild(d);return d}
+var widgets=mkPanel('w2Widgets','w2-panel');
+var taskView=mkPanel('w2TaskView','w2-overlay');
+var altTab=mkPanel('w2AltTab','w2-overlay');
+var snap=mkPanel('w2Snap','');
+var ctx=mkPanel('w2Ctx','');
+var props=mkPanel('w2Props','w2-panel');
+function closeW2(except){[widgets,taskView,altTab,snap,ctx,props].forEach(function(p){if(p!==except)p.classList.remove('open')})}
+document.addEventListener('pointerdown',function(e){
+ if(!e.target.closest('#w2Widgets,#w2Snap,#w2Ctx,#w2Props,.tb-left,[data-win="max"]')){widgets.classList.remove('open');snap.classList.remove('open');ctx.classList.remove('open')}
+ if(e.target===taskView)taskView.classList.remove('open');
+ if(e.target===altTab)altTab.classList.remove('open');
+});
+
+/* ---------- Widgets ---------- */
+function periodName(h){return h<5?'Madrugada':h<12?'Manhã':h<18?'Tarde':'Noite'}
+function renderWidgets(){
+ var now=new Date();
+ var dateLine=now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ var time=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ var recent=loadKey('nexusRecentApps',[]);
+ var notifs=loadKey('nexusNotifs1',[]);
+ widgets.innerHTML='<div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div><div style="font-size:20px;font-weight:600">Widgets</div><div style="color:var(--win-sub);font-size:13px;text-transform:capitalize">'+esc(dateLine)+'</div></div><button class="w2-btn" data-w2="close" aria-label="Fechar">✕</button></div>'
+ +'<div class="w2-wgrid">'
+ +'<div class="w2-card"><h4>Agora</h4><div class="big">'+esc(time)+'</div><p>'+periodName(now.getHours())+' · relógio do aparelho</p></div>'
+ +'<div class="w2-card"><h4>Clima</h4><div class="big" style="font-size:20px">'+periodName(now.getHours())+'</div><p>Sem fonte de clima conectada — nada de temperatura inventada.</p></div>'
+ +'<div class="w2-card"><h4>Calendário</h4><p>'+esc(now.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))+'<br>Hoje é dia <b>'+now.getDate()+'</b>.</p><div class="w2-actions"><button data-w2="calendar">Abrir calendário</button></div></div>'
+ +'<div class="w2-card"><h4>Notificações</h4><p>'+(notifs.length?notifs.length+' aviso(s) registrado(s). Último: '+esc(notifs[0].title||''):'Nenhum aviso por aqui.')+'</p></div>'
+ +'<div class="w2-card w2-wide"><h4>Atalhos rápidos</h4><div class="w2-actions">'
+ +'<button data-w2="files">Arquivos</button><button data-w2="settings">Configurações</button><button data-w2="terminal">Terminal</button><button data-w2="taskview">Visão de Tarefas</button>'
+ +'</div></div>'
+ +'<div class="w2-card w2-wide"><h4>Recentes</h4><p>'+(recent.length?recent.map(function(id){return esc(TITLES[id]||id)}).join(' · '):'Abra um aplicativo e ele aparece aqui.')+'</p></div>'
+ +'<div class="w2-card w2-wide"><h4>Armazenamento do NEXUS</h4><p id="w2Storage">Consultando o navegador…</p></div>'
+ +'</div>';
+ widgets.querySelectorAll('[data-w2]').forEach(function(b){b.onclick=function(){
+  var a=b.dataset.w2;widgets.classList.remove('open');
+  if(a==='close')return;
+  if(a==='calendar'){var c=$('tbClock');if(c)c.click();return}
+  if(a==='taskview'){openTaskView();return}
+  openApp2(a);
+ }});
+ if(navigator.storage&&navigator.storage.estimate){
+  navigator.storage.estimate().then(function(e){
+   var el=$('w2Storage');if(!el)return;
+   function fmt(n){if(n==null)return'?';if(n<1048576)return (n/1024).toFixed(0)+' KB';if(n<1073741824)return (n/1048576).toFixed(1).replace('.',',')+' MB';return (n/1073741824).toFixed(2).replace('.',',')+' GB'}
+   el.textContent=fmt(Math.max(0,(e.quota||0)-(e.usage||0)))+' livres de '+fmt(e.quota)+' (estimativa do navegador para este site).';
+  }).catch(function(){var el=$('w2Storage');if(el)el.textContent='O navegador não informou o armazenamento.'});
+ }else{var el=$('w2Storage');if(el)el.textContent='O navegador não informou o armazenamento.'}
+}
+var tbLeft=document.querySelector('.tb-left');
+if(tbLeft){
+ tbLeft.setAttribute('role','button');tbLeft.setAttribute('tabindex','0');tbLeft.title='Widgets';
+ tbLeft.addEventListener('click',function(e){e.stopPropagation();var open=widgets.classList.contains('open');closeW2();if(!open){renderWidgets();widgets.classList.add('open');beep(587,.12)}});
+ tbLeft.addEventListener('keydown',function(e){if(e.key==='Enter')tbLeft.click()});
+}
+
+/* ---------- áreas de trabalho virtuais + Visão de Tarefas ---------- */
+var WS_KEY='nexusWorkspaces1';
+var wsState=loadKey(WS_KEY,{current:1,map:{},open:{}});
+if(!wsState.map)wsState.map={};if(!wsState.open)wsState.open={};
+function saveWs(){saveKey(WS_KEY,wsState)}
+function winWs(id){return wsState.map[id]||1}
+function switchWs(n){
+ wsState.current=n;saveWs();
+ allWins().forEach(function(el){
+  if(winWs(el.id)===n){if(wsState.open[el.id])el.style.display='block'}
+  else{if(el.style.display==='block')wsState.open[el.id]=true;el.style.display='none'}
+ });
+ saveWs();try{tbSync()}catch(e){}
+}
+function trackOpen(){
+ allWins().forEach(function(el){if(el.style.display==='block'){wsState.open[el.id]=true;if(!wsState.map[el.id])wsState.map[el.id]=wsState.current}});
+}
+setInterval(trackOpen,900);
+function winCard(el,sel){
+ return '<div class="w2-win-card'+(sel?' sel':'')+'" data-card="'+el.id+'" role="button" tabindex="0">'
+ +'<div class="hd">'+appIcon(el.id)+'<span>'+esc(TITLES[el.id]||el.id)+'</span></div>'
+ +'<div class="thumb">'+esc(TITLES[el.id]||el.id)+'<br><small>Área de trabalho '+winWs(el.id)+'</small></div>'
+ +'<div class="row"><button class="w2-btn" data-act="focus" data-id="'+el.id+'">Abrir</button>'
+ +'<button class="w2-btn" data-act="move" data-id="'+el.id+'">Mover p/ '+(winWs(el.id)===1?'2':'1')+'</button>'
+ +'<button class="w2-btn" data-act="close" data-id="'+el.id+'" aria-label="Fechar">✕</button></div></div>';
+}
+function renderTaskView(){
+ trackOpen();
+ var wins=allWins().filter(function(el){return wsState.open[el.id]||el.style.display==='block'});
+ taskView.innerHTML='<div class="w2-ov-title">Visão de Tarefas</div>'
+ +(wins.length?'<div class="w2-cards">'+wins.map(function(el){return winCard(el,false)}).join('')+'</div>'
+   :'<p style="color:#dbeafe">Nenhuma janela aberta. Abra um aplicativo pelo Iniciar ou pela barra de tarefas.</p>')
+ +'<div class="w2-desks">'
+ +[1,2].map(function(n){
+   var count=wins.filter(function(el){return winWs(el.id)===n}).length;
+   return '<button class="w2-desk'+(wsState.current===n?' sel':'')+'" data-desk="'+n+'"><b>Área de trabalho '+n+'</b><small>'+count+' janela(s)'+(wsState.current===n?' · atual':'')+'</small></button>';
+  }).join('')
+ +'</div>';
+ taskView.querySelectorAll('[data-card]').forEach(function(c){
+  c.addEventListener('click',function(e){
+   if(e.target.closest('button'))return;
+   var id=c.dataset.card;taskView.classList.remove('open');
+   if(winWs(id)!==wsState.current)switchWs(winWs(id));
+   focusApp(id);
+  });
+ });
+ taskView.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(e){
+  e.stopPropagation();var id=b.dataset.id;
+  if(b.dataset.act==='close'){wsState.open[id]=false;if(window.__win)__win.close(id);saveWs();renderTaskView()}
+  else if(b.dataset.act==='move'){wsState.map[id]=winWs(id)===1?2:1;saveWs();if(winWs(id)!==wsState.current){var el=$(id);if(el)el.style.display='none'}renderTaskView();toast((TITLES[id]||id)+' movido para a Área de trabalho '+wsState.map[id]+'.')}
+  else{taskView.classList.remove('open');if(winWs(id)!==wsState.current)switchWs(winWs(id));focusApp(id)}
+ }});
+ taskView.querySelectorAll('[data-desk]').forEach(function(b){b.onclick=function(){switchWs(+b.dataset.desk);renderTaskView()}});
+}
+function openTaskView(){closeW2(taskView);renderTaskView();taskView.classList.add('open');beep(523,.12)}
+var tbCenter=document.querySelector('.tb-center');
+if(tbCenter&&!$('w2TaskBtn')){
+ var tb=document.createElement('button');
+ tb.id='w2TaskBtn';tb.className='tb-app';tb.title='Visão de Tarefas';tb.setAttribute('aria-label','Visão de Tarefas');
+ tb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#cfe3f5" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="12" height="14" rx="2" fill="rgba(76,194,255,.35)"/><rect x="9" y="5" width="12" height="14" rx="2"/></svg>';
+ var searchBox=tbCenter.querySelector('.tb-search');
+ if(searchBox)tbCenter.insertBefore(tb,searchBox);else tbCenter.appendChild(tb);
+ tb.addEventListener('click',function(e){e.stopPropagation();taskView.classList.contains('open')?taskView.classList.remove('open'):openTaskView()});
+}
+
+/* ---------- Alt+Tab visual ---------- */
+var altList=[],altIdx=0,altActive=false;
+function renderAlt(){
+ altTab.innerHTML='<div class="w2-ov-title">Alternar janela</div><div class="w2-cards">'
+ +altList.map(function(el,i){return winCard(el,i===altIdx)}).join('')+'</div>';
+ altTab.querySelectorAll('[data-card]').forEach(function(c,i){
+  c.addEventListener('click',function(e){if(e.target.closest('button'))return;altIdx=i;confirmAlt()});
+ });
+ altTab.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var id=b.dataset.id;
+  if(b.dataset.act==='close'){wsState.open[id]=false;if(window.__win)__win.close(id);saveWs();altList=altList.filter(function(x){return x.id!==id});if(!altList.length){altTab.classList.remove('open');altActive=false}else{altIdx=Math.min(altIdx,altList.length-1);renderAlt()}}
+  else if(b.dataset.act==='move'){wsState.map[id]=winWs(id)===1?2:1;saveWs();renderAlt()}
+  else{altIdx=altList.findIndex(function(x){return x.id===id});confirmAlt()}
+ }});
+}
+function confirmAlt(){
+ var el=altList[altIdx];altTab.classList.remove('open');altActive=false;
+ if(el){if(winWs(el.id)!==wsState.current)switchWs(winWs(el.id));focusApp(el.id);beep(659,.1)}
+}
+document.addEventListener('keydown',function(e){
+ if(e.altKey&&e.key==='Tab'){
+  e.preventDefault();e.stopPropagation();
+  var wins=openWins().sort(function(a,b){return (+b.style.zIndex||0)-(+a.style.zIndex||0)});
+  if(wins.length<2)return;
+  if(!altActive){altActive=true;altList=wins;altIdx=1;closeW2(altTab);renderAlt();altTab.classList.add('open')}
+  else{altIdx=(altIdx+(e.shiftKey?-1:1)+altList.length)%altList.length;renderAlt()}
+ }
+},true);
+document.addEventListener('keyup',function(e){if(altActive&&(e.key==='Alt'||e.key==='Tab'&&!e.altKey))confirmAlt()},true);
+
+/* ---------- Snap Layouts ---------- */
+var LAYOUTS=[
+ {id:'left',name:'Esquerda',r:[0,0,.5,1]},{id:'right',name:'Direita',r:[.5,0,.5,1]},{id:'full',name:'Tela cheia',r:[0,0,1,1]},
+ {id:'tl',name:'Sup. esquerda',r:[0,0,.5,.5]},{id:'tr',name:'Sup. direita',r:[.5,0,.5,.5]},{id:'bl',name:'Inf. esquerda',r:[0,.5,.5,.5]},
+ {id:'br',name:'Inf. direita',r:[.5,.5,.5,.5]},{id:'wide',name:'2/3 esquerda',r:[0,0,.667,1]},{id:'narrow',name:'1/3 direita',r:[.667,0,.333,1]}
+];
+function applyLayout(el,lay){
+ var top=document.body.classList.contains('tb-top')?tbH():0;
+ var availH=window.innerHeight-tbH();
+ el.classList.remove('win-max','win-snap-l','win-snap-r','nx-max');
+ el.style.transform='none';
+ el.style.left=Math.round(lay.r[0]*window.innerWidth)+'px';
+ el.style.top=Math.round(top+lay.r[1]*availH)+'px';
+ el.style.width=Math.round(lay.r[2]*window.innerWidth)+'px';
+ el.style.height=Math.round(lay.r[3]*availH)+'px';
+ el.style.borderRadius=lay.id==='full'?'0':'';
+ el.dataset.snap=lay.id;
+ if(window.__win&&__win.focus)__win.focus(el);
+ beep(587,.1);
+}
+function showSnap(el,btn){
+ var r=btn.getBoundingClientRect();
+ snap.innerHTML='<h4>Layouts de encaixe</h4><div class="w2-layouts">'
+ +LAYOUTS.map(function(l){
+   return '<button class="w2-layout" data-layout="'+l.id+'"><span class="mini"><i style="left:'+(l.r[0]*100)+'%;top:'+(l.r[1]*100)+'%;width:'+(l.r[2]*100)+'%;height:'+(l.r[3]*100)+'%"></i></span><span>'+l.name+'</span></button>';
+  }).join('')+'</div>';
+ snap.classList.add('open');
+ snap.style.left=Math.max(8,Math.min(r.right-252,window.innerWidth-260))+'px';
+ snap.style.top=(document.body.classList.contains('tb-top')?r.bottom+8:Math.max(8,r.bottom+8))+'px';
+ snap.querySelectorAll('[data-layout]').forEach(function(b){b.onclick=function(){
+  var lay=LAYOUTS.find(function(x){return x.id===b.dataset.layout});
+  if(lay)applyLayout(el,lay);
+  snap.classList.remove('open');
+ }});
+}
+document.addEventListener('pointerdown',function(e){
+ var btn=e.target.closest&&e.target.closest('[data-win="max"]');
+ if(!btn)return;
+ var el=btn.closest('.app');if(!el)return;
+ btn._w2timer=setTimeout(function(){btn._w2long=true;showSnap(el,btn)},450);
+},true);
+document.addEventListener('pointerup',function(e){
+ var btn=e.target.closest&&e.target.closest('[data-win="max"]');
+ if(btn&&btn._w2timer){clearTimeout(btn._w2timer)}
+},true);
+document.addEventListener('click',function(e){
+ var btn=e.target.closest&&e.target.closest('[data-win="max"]');
+ if(btn&&btn._w2long){e.preventDefault();e.stopPropagation();btn._w2long=false}
+},true);
+document.addEventListener('mouseover',function(e){
+ var btn=e.target.closest&&e.target.closest('[data-win="max"]');
+ if(btn&&window.matchMedia&&matchMedia('(hover:hover)').matches){
+  var el=btn.closest('.app');
+  clearTimeout(btn._w2hover);
+  btn._w2hover=setTimeout(function(){if(el)showSnap(el,btn)},650);
+ }
+},true);
+
+/* ---------- menu de contexto genérico ---------- */
+function showCtx(x,y,items){
+ ctx.innerHTML=items.map(function(it,i){
+  return it==='-'?'<hr>':'<button data-i="'+i+'"><span>'+esc(it.label)+'</span>'+(it.check?'<span class="check">✓</span>':'')+'</button>';
+ }).join('');
+ ctx.classList.add('open');
+ ctx.style.left=Math.min(x,window.innerWidth-246)+'px';
+ ctx.style.top=Math.min(y,window.innerHeight-(items.length*44+16))+'px';
+ if(parseFloat(ctx.style.top)<8)ctx.style.top='8px';
+ ctx.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){ctx.classList.remove('open');var it=items[+b.dataset.i];if(it&&it.act)it.act()}});
+}
+
+/* ---------- Explorador: abas + contexto + propriedades ---------- */
+var EX=window.__nexusTbEx;
+var exTabs=[{folder:'inicio'}],exTabIdx=0;
+function exTitleOf(id){
+ if(id==='inicio')return 'Este PC';
+ try{return EX.exTitle(id)||id}catch(e){return id}
+}
+function renderTabs(){
+ var bar=document.querySelector('#files .ex-tabbar');if(!bar)return;
+ var old=bar.querySelector('.ex-tab');if(old)old.style.display='none';
+ var wrap=bar.querySelector('.ex-tabs');
+ if(!wrap){wrap=document.createElement('div');wrap.className='ex-tabs';bar.insertBefore(wrap,bar.firstChild)}
+ wrap.innerHTML=exTabs.map(function(t,i){
+  return '<button class="ex-tab2'+(i===exTabIdx?' on':'')+'" data-tab="'+i+'"><span>'+esc(exTitleOf(t.folder))+'</span>'
+  +(exTabs.length>1?'<span class="x" data-close-tab="'+i+'" aria-label="Fechar aba">✕</span>':'')+'</button>';
+ }).join('')+'<button class="ex-tab-add" data-add-tab="1" aria-label="Nova aba" title="Nova aba">+</button>';
+ wrap.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(e){
+  if(e.target.closest('[data-close-tab]'))return;
+  exTabIdx=+b.dataset.tab;try{EX.exNavigate(exTabs[exTabIdx].folder)}catch(err){}
+  renderTabs();
+ }});
+ wrap.querySelectorAll('[data-close-tab]').forEach(function(x){x.onclick=function(e){
+  e.stopPropagation();var i=+x.dataset.closeTab;
+  exTabs.splice(i,1);if(exTabIdx>=exTabs.length)exTabIdx=exTabs.length-1;
+  try{EX.exNavigate(exTabs[exTabIdx].folder)}catch(err){}
+  renderTabs();
+ }});
+ var add=wrap.querySelector('[data-add-tab]');
+ if(add)add.onclick=function(){exTabs.push({folder:'inicio'});exTabIdx=exTabs.length-1;try{EX.exNavigate('inicio')}catch(err){}renderTabs();beep(587,.1)};
+}
+function syncTab(){
+ if(!EX)return;
+ var cur;try{cur=EX.exCurrent()}catch(e){return}
+ if(cur&&exTabs[exTabIdx]&&exTabs[exTabIdx].folder!==cur){exTabs[exTabIdx].folder=cur;renderTabs()}
+}
+setInterval(syncTab,700);
+setTimeout(renderTabs,300);
+function findExItem(id){
+ if(!EX)return null;
+ var st;try{st=EX.exState()}catch(e){return null}
+ var found=null;
+ Object.keys(st.items||{}).forEach(function(parent){
+  (st.items[parent]||[]).forEach(function(it){if(it.id===id)found={item:it,parent:parent}});
+ });
+ return found;
+}
+function fmtSize(n){
+ if(n==null)return '—';
+ if(n<1024)return n+' B';
+ if(n<1048576)return (n/1024).toFixed(1).replace('.',',')+' KB';
+ if(n<1073741824)return (n/1048576).toFixed(1).replace('.',',')+' MB';
+ return (n/1073741824).toFixed(2).replace('.',',')+' GB';
+}
+function showProps(found){
+ if(!found)return;
+ var it=found.item,isFolder=it.type==='folder';
+ var count=isFolder&&EX?EX.exItems(it.id).length:null;
+ props.innerHTML='<div style="display:flex;justify-content:space-between;align-items:start"><h3 style="margin:0 0 12px">Propriedades</h3><button class="w2-btn" id="w2PropsClose" aria-label="Fechar">✕</button></div>'
+ +'<table>'
+ +'<tr><td>Nome</td><td><b>'+esc(it.name)+'</b></td></tr>'
+ +'<tr><td>Tipo</td><td>'+(isFolder?'Pasta de arquivos':'Arquivo')+'</td></tr>'
+ +'<tr><td>Local</td><td>'+esc(exTitleOf(found.parent))+' (ambiente NEXUS)</td></tr>'
+ +(isFolder?'<tr><td>Contém</td><td>'+count+' item(ns)</td></tr>':'<tr><td>Tamanho</td><td>'+fmtSize(it.size)+'</td></tr>')
+ +'<tr><td>Criado em</td><td>'+(it.created?new Date(it.created).toLocaleString('pt-BR'):'—')+'</td></tr>'
+ +'</table><p style="font-size:12px;color:var(--win-sub)">Os itens ficam salvos no navegador deste aparelho, dentro do ambiente NEXUS.</p>';
+ props.classList.add('open');
+ var c=$('w2PropsClose');if(c)c.onclick=function(){props.classList.remove('open')};
+}
+function exContext(x,y,itemEl){
+ var id=itemEl.dataset.item,go=itemEl.dataset.go;
+ if(go){
+  showCtx(x,y,[
+   {label:'Abrir',act:function(){try{EX.exNavigate(go)}catch(e){}}},
+   {label:'Abrir em nova aba',act:function(){exTabs.push({folder:go});exTabIdx=exTabs.length-1;try{EX.exNavigate(go)}catch(e){}renderTabs()}}
+  ]);
+  return;
+ }
+ var found=findExItem(id);if(!found)return;
+ var it=found.item;
+ showCtx(x,y,[
+  {label:'Abrir',act:function(){itemEl.click();itemEl.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))}},
+  {label:'Renomear',act:function(){itemEl.click();var b=$('exRename');if(b&&!b.disabled)b.click()}},
+  {label:'Excluir',act:function(){itemEl.click();var b=$('exDelete');if(b&&!b.disabled)b.click()}},
+  '-',
+  {label:'Propriedades',act:function(){showProps(found)}}
+ ]);
+}
+var exMain=$('exMain');
+if(exMain){
+ exMain.addEventListener('contextmenu',function(e){
+  var item=e.target.closest('.ex-item');if(!item)return;
+  e.preventDefault();e.stopPropagation();exContext(e.clientX,e.clientY,item);
+ });
+ var pressT=null;
+ exMain.addEventListener('touchstart',function(e){
+  var item=e.target.closest('.ex-item');if(!item)return;
+  var t=e.touches[0];
+  pressT=setTimeout(function(){exContext(t.clientX,t.clientY,item)},600);
+ },{passive:true});
+ exMain.addEventListener('touchend',function(){clearTimeout(pressT)},{passive:true});
+ exMain.addEventListener('touchmove',function(){clearTimeout(pressT)},{passive:true});
+}
+
+/* ---------- área de trabalho: tamanho, arrastar ícones, menu completo ---------- */
+var deskSize=loadKey('nexusDeskSize','medium');
+var deskPos=loadKey('nexusDeskPos',{});
+function applyDesk(){
+ var root=$('shortcuts');if(!root)return;
+ root.classList.toggle('w2-small',deskSize==='small');
+ root.classList.toggle('w2-large',deskSize==='large');
+ root.querySelectorAll('.shortcut[data-desk]').forEach(function(el){
+  var p=deskPos[el.dataset.desk];
+  if(p){el.classList.add('w2-drag');el.style.left=p.x+'px';el.style.top=p.y+'px'}
+  else{el.classList.remove('w2-drag');el.style.left='';el.style.top=''}
+ });
+}
+setInterval(applyDesk,1200);setTimeout(applyDesk,350);
+var dragInfo=null;
+document.addEventListener('pointerdown',function(e){
+ var el=e.target.closest&&e.target.closest('#shortcuts .shortcut[data-desk]');
+ if(!el)return;
+ dragInfo={el:el,x:e.clientX,y:e.clientY,moved:false,timer:setTimeout(function(){if(dragInfo)dragInfo.armed=true},220)};
+},true);
+document.addEventListener('pointermove',function(e){
+ if(!dragInfo||!dragInfo.armed)return;
+ var dx=e.clientX-dragInfo.x,dy=e.clientY-dragInfo.y;
+ if(!dragInfo.moved&&Math.hypot(dx,dy)<8)return;
+ dragInfo.moved=true;
+ var el=dragInfo.el,desk=$('desktop'),dr=desk.getBoundingClientRect(),r=el.getBoundingClientRect();
+ if(!el.classList.contains('w2-drag')){
+  el.classList.add('w2-drag','w2-dragging');
+  el.style.left=(r.left-dr.left)+'px';el.style.top=(r.top-dr.top)+'px';
+  dragInfo.ox=e.clientX-r.left;dragInfo.oy=e.clientY-r.top;
+ }
+ el.classList.add('w2-dragging');
+ el.style.left=Math.max(0,Math.min(e.clientX-dr.left-dragInfo.ox,dr.width-90))+'px';
+ el.style.top=Math.max(0,Math.min(e.clientY-dr.top-dragInfo.oy,dr.height-110))+'px';
+},true);
+document.addEventListener('pointerup',function(){
+ if(!dragInfo)return;
+ clearTimeout(dragInfo.timer);
+ if(dragInfo.moved){
+  var el=dragInfo.el;
+  el.classList.remove('w2-dragging');
+  deskPos[el.dataset.desk]={x:parseFloat(el.style.left)||0,y:parseFloat(el.style.top)||0};
+  saveKey('nexusDeskPos',deskPos);
+  el._w2Suppress=true;setTimeout(function(){el._w2Suppress=false},250);
+ }
+ dragInfo=null;
+},true);
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('#shortcuts .shortcut[data-desk]');
+ if(el&&el._w2Suppress){e.preventDefault();e.stopPropagation()}
+},true);
+function deskMenu(x,y){
+ showCtx(x,y,[
+  {label:'Exibir: ícones grandes',check:deskSize==='large',act:function(){deskSize='large';saveKey('nexusDeskSize',deskSize);applyDesk()}},
+  {label:'Exibir: ícones médios',check:deskSize==='medium',act:function(){deskSize='medium';saveKey('nexusDeskSize',deskSize);applyDesk()}},
+  {label:'Exibir: ícones pequenos',check:deskSize==='small',act:function(){deskSize='small';saveKey('nexusDeskSize',deskSize);applyDesk()}},
+  {label:'Organizar ícones (voltar à grade)',act:function(){deskPos={};saveKey('nexusDeskPos',deskPos);applyDesk();toast('Ícones reorganizados.')}},
+  '-',
+  {label:'Atualizar',act:function(){applyDesk();toast('Área de trabalho atualizada.')}},
+  {label:'Nova pasta',act:function(){
+    try{
+     var st=EX.exState();
+     var id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+     st.items.documentos.push({id:id,name:'Nova pasta',type:'folder',created:Date.now()});
+     st.items[id]=[];EX.exSave();openApp2('files');EX.exNavigate('documentos');
+    }catch(e){openApp2('files')}
+  }},
+  '-',
+  {label:'Widgets',act:function(){renderWidgets();widgets.classList.add('open')}},
+  {label:'Visão de Tarefas',act:openTaskView},
+  {label:'Configurações de exibição',act:function(){openApp2('settings');try{nxGo('sys-display')}catch(e){}}},
+  {label:'Personalizar',act:function(){openApp2('settings');try{nxGo('personal')}catch(e){}}},
+  '-',
+  {label:'Tela cheia',act:function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}}}
+ ]);
+}
+var deskEl=$('desktop');
+if(deskEl){
+ deskEl.addEventListener('contextmenu',function(e){
+  if(e.target.closest('.app,#taskbar,#start,.win-panel,#w2Widgets,#w2Ctx'))return;
+  e.preventDefault();e.stopPropagation();deskMenu(e.clientX,e.clientY);
+ },true);
+ var deskPress=null;
+ deskEl.addEventListener('touchstart',function(e){
+  if(e.target.closest('.app,#taskbar,#start,.shortcut,.win-panel'))return;
+  var t=e.touches[0];
+  deskPress=setTimeout(function(){deskMenu(t.clientX,t.clientY)},650);
+ },{passive:true});
+ deskEl.addEventListener('touchend',function(){clearTimeout(deskPress)},{passive:true});
+ deskEl.addEventListener('touchmove',function(){clearTimeout(deskPress)},{passive:true});
+}
+
+/* ---------- pesquisa agrupada (Aplicativos, Configurações, Arquivos) ---------- */
+var APPS=[
+ {id:'files',title:'Explorador de Arquivos',kw:'arquivos pastas este pc documentos downloads'},
+ {id:'settings',title:'Configurações',kw:'configuracoes ajustes sistema personalizacao'},
+ {id:'browser',title:'Navegador',kw:'internet web chrome google'},
+ {id:'terminal',title:'Terminal',kw:'terminal comandos linux console'},
+ {id:'recycle',title:'Lixeira',kw:'lixeira excluidos restaurar'},
+ {id:'about',title:'Sobre o NEXUS Linux',kw:'sobre versao sistema'}
+];
+function fileResults(q){
+ var out=[];
+ if(!EX)return out;
+ var st;try{st=EX.exState()}catch(e){return out}
+ Object.keys(st.items||{}).forEach(function(parent){
+  (st.items[parent]||[]).forEach(function(it){
+   if(norm(it.name).includes(q))out.push({kind:'file',id:it.id,parent:parent,isFolder:it.type==='folder',title:it.name,sub:(it.type==='folder'?'Pasta':'Arquivo')+' · '+exTitleOf(parent)});
+  });
+ });
+ return out.slice(0,6);
+}
+function groupedResults(qRaw){
+ var q=norm(qRaw).trim();if(!q)return[];
+ var terms=q.split(/\s+/);
+ var apps=APPS.filter(function(a){return terms.every(function(t){return norm(a.title+' '+a.kw).includes(t)})})
+  .map(function(a){return{kind:'app',id:a.id,title:a.title,sub:'Aplicativo',group:'Aplicativos'}});
+ var pages=[];
+ try{
+  if(typeof NX_PAGES!=='undefined'){
+   pages=Object.entries(NX_PAGES).filter(function(en){return en[0]!=='home'})
+    .filter(function(en){return terms.every(function(t){return norm(en[1].title+' '+(en[1].kw||'')).includes(t)})})
+    .slice(0,6).map(function(en){return{kind:'page',id:en[0],title:en[1].title,sub:'Configurações',group:'Configurações'}});
+  }
+ }catch(e){}
+ var files=fileResults(q).map(function(f){f.group='Arquivos';return f});
+ return apps.concat(pages,files);
+}
+var tbInput=$('tbSearch'),tbBox=$('tbResults'),tbSel=0,tbRes=[];
+function highlight(title,q){
+ var i=norm(title).indexOf(norm(q).trim());
+ if(i<0||!q.trim())return esc(title);
+ return esc(title.slice(0,i))+'<mark>'+esc(title.slice(i,i+q.trim().length))+'</mark>'+esc(title.slice(i+q.trim().length));
+}
+function renderGrouped(){
+ if(!tbInput||!tbBox)return;
+ var q=tbInput.value;
+ if(!q.trim()){tbBox.style.display='none';tbRes=[];return}
+ tbRes=groupedResults(q);tbSel=0;
+ if(!tbRes.length){tbBox.innerHTML='<div class="tb-empty">Nada encontrado para “'+esc(q)+'”.</div>';tbBox.style.display='block';return}
+ var html='',lastGroup='';
+ tbRes.forEach(function(r,i){
+  if(r.group!==lastGroup){html+='<div class="tb-group">'+esc(r.group)+'</div>';lastGroup=r.group}
+  html+='<button role="option" data-i="'+i+'"'+(i===tbSel?' class="sel"':'')+'><span>'+highlight(r.title,q)+'<small>'+esc(r.sub)+'</small></span></button>';
+ });
+ tbBox.innerHTML=html;tbBox.style.display='block';
+ tbBox.querySelectorAll('button[data-i]').forEach(function(b){b.onclick=function(){openGrouped(tbRes[+b.dataset.i])}});
+}
+function openGrouped(r){
+ if(!r)return;
+ tbBox.style.display='none';tbInput.value='';tbInput.blur();
+ if(r.kind==='app')openApp2(r.id);
+ else if(r.kind==='page'){openApp2('settings');try{nxGo(r.id)}catch(e){}}
+ else{openApp2('files');try{EX.exNavigate(r.isFolder?r.id:r.parent)}catch(e){}}
+ beep(659,.1);
+}
+if(tbInput&&tbBox){
+ document.addEventListener('input',function(e){
+  if(e.target===tbInput){e.stopPropagation();renderGrouped()}
+ },true);
+ tbInput.addEventListener('focus',function(){if(tbInput.value.trim())renderGrouped()});
+ document.addEventListener('keydown',function(e){
+  if(e.target!==tbInput)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();e.stopPropagation();
+   if(!tbRes.length)return;
+   tbSel=(tbSel+(e.key==='ArrowDown'?1:-1)+tbRes.length)%tbRes.length;
+   tbBox.querySelectorAll('button[data-i]').forEach(function(b,i){b.classList.toggle('sel',i===tbSel)});
+  }else if(e.key==='Enter'){
+   e.preventDefault();e.stopPropagation();openGrouped(tbRes[tbSel]);
+  }else if(e.key==='Escape'){
+   e.stopPropagation();tbBox.style.display='none';tbInput.blur();
+  }
+ },true);
+}
+
+/* ---------- notificações resumidas na tela de bloqueio ---------- */
+function renderLockNotifs(){
+ var lock=$('lock');if(!lock)return;
+ var box=$('w2LockNotifs');
+ if(!box){box=document.createElement('div');box.id='w2LockNotifs';lock.appendChild(box)}
+ var notifs=loadKey('nexusNotifs1',[]).slice(0,3);
+ var login=$('login');
+ var loginOpen=login&&(login.style.display==='flex'||login.style.display==='block');
+ box.style.display=loginOpen?'none':'grid';
+ box.innerHTML=notifs.map(function(n){
+  return '<div class="w2-lock-notif"><b>'+esc(n.title||'NEXUS')+'</b><span>'+esc(n.body||'')+'</span></div>';
+ }).join('');
+}
+setInterval(renderLockNotifs,1500);setTimeout(renderLockNotifs,400);
+
+/* ---------- opção de sons nas Configurações > Som ---------- */
+function injectSoundToggle(){
+ var root=$('settingsRoot');if(!root)return;
+ var h=root.querySelector('h1');
+ if(!h||h.textContent.trim()!=='Som')return;
+ if(root.querySelector('#w2UiSounds'))return;
+ var s=S(),on=s.uiSounds!==false;
+ var row=document.createElement('div');
+ row.className='nx-row';
+ row.innerHTML='<span class="nx-ico"></span><span class="nx-row-tx"><b>Sons da interface</b><span>Abrir, fechar e minimizar janelas</span></span>'
+ +'<button id="w2UiSounds" class="nx-switch'+(on?' on':'')+'" role="switch" aria-checked="'+on+'" aria-label="Sons da interface"><i></i></button>';
+ var card=root.querySelector('.nx-card');
+ if(card)card.appendChild(row);
+ var btn=row.querySelector('#w2UiSounds');
+ if(btn)btn.onclick=function(){
+  var cur=S();cur.uiSounds=!(cur.uiSounds!==false);
+  try{localStorage.setItem('nexusSettings2',JSON.stringify(cur))}catch(e){}
+  try{if(window.NXS)NXS.uiSounds=cur.uiSounds}catch(e){}
+  btn.classList.toggle('on',cur.uiSounds);btn.setAttribute('aria-checked',String(cur.uiSounds));
+  if(cur.uiSounds)beep(659,.12);
+ };
+}
+setInterval(injectSoundToggle,900);
+
+/* ---------- resumo honesto na página inicial das Configurações ---------- */
+function injectSettingsSummary(){
+ var root=$('settingsRoot');if(!root)return;
+ if(!root.querySelector('.nx-hero')||root.querySelector('#w2HomeSummary'))return;
+ var s=S();
+ var div=document.createElement('div');
+ div.id='w2HomeSummary';div.className='nx-card';
+ div.innerHTML='<div class="nx-row"><span class="nx-row-tx"><b>Resumo do dispositivo</b><span>'
+ +esc(s.deviceName||'NEXUS Android')+' · Rede do navegador: '+(navigator.onLine?'online':'offline')
+ +' · Wi-Fi do NEXUS: '+(s.wifi===false?'desligado':'ligado')
+ +' · Bluetooth do NEXUS: '+(s.bluetooth?'ligado':'desligado')
+ +'</span></span></div>';
+ var grid=root.querySelector('.nx-grid');
+ if(grid)root.insertBefore(div,grid);else root.appendChild(div);
+}
+setInterval(injectSettingsSummary,900);
+
+window.__nexus2h={openTaskView:openTaskView,renderWidgets:renderWidgets,applyLayout:applyLayout,groupedResults:groupedResults,switchWs:switchWs,renderTabs:renderTabs};
+})();
+</script>
+
 </body></html>

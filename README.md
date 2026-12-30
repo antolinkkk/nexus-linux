@@ -37,3 +37,13 @@ Tudo continua em um único arquivo `index.html`, sem bibliotecas externas, com c
 - Terminal com comandos de demonstração (ajuda, echo, data, hora, neofetch, abrir, papel nexus1/nexus2), Navegador com barra de endereço e atalhos, Sobre detalhado.
 - Menu de contexto na área de trabalho e na barra de tarefas; atalhos Meta (Iniciar), Alt+Tab e Alt+F4.
 - Visual sólido, sem Liquid Glass e sem papel de fundo animado. Planos de fundo padrão Nexus 1 e Nexus 2.
+
+## Segunda rodada Windows 11
+
+- Painel de Widgets ao tocar no período/clima da barra de tarefas (calendário, notificações, atalhos, recentes e armazenamento estimado, sem temperatura inventada).
+- Visão de Tarefas com cartões das janelas abertas e duas áreas de trabalho virtuais; Alt+Tab visual com cartões.
+- Snap Layouts ao tocar e segurar (ou passar o mouse) no botão maximizar: metades, quartos, 2/3 e tela cheia.
+- Explorador com abas funcionais, menu de contexto de itens e janela de Propriedades.
+- Pesquisa da barra de tarefas agrupada em Aplicativos, Configurações e Arquivos, com navegação por setas.
+- Ícones da área de trabalho arrastáveis com posição salva e tamanhos grande/médio/pequeno no menu de contexto.
+- Sons da interface com opção de desligar em Configurações > Som; notificações resumidas na tela de bloqueio.
