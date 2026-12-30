@@ -961,12 +961,13 @@ async function nxAction(action,el){
   btn.style.opacity='0';btn.style.filter='blur(6px)';btn.style.transform='translateX(18px) scale(.85)';
   btn.style.pointerEvents='none';
  }
- function show(){
+ function show(delay){
   if(hidden){hidden=false;btn.style.transition='opacity .35s ease, filter .35s ease, transform .35s ease';btn.style.opacity='1';btn.style.filter='none';btn.style.transform='none';btn.style.pointerEvents='auto';}
-  clearTimeout(timer);timer=setTimeout(dissolve,5000);
+  clearTimeout(timer);timer=setTimeout(dissolve,delay||3000);
  }
- ['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,show,{passive:true})});
- show();
+ ['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,function(){show(3000)},{passive:true})});
+ btn.addEventListener('click',function(){show(1000)});
+ show(3000);
 })();
 </script>
 </body></html>
