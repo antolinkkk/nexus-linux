@@ -278,15 +278,23 @@ try{const saved=JSON.parse(localStorage.getItem('nexusProfiles'));if(Array.isArr
 function saveProfiles(){try{localStorage.setItem('nexusProfiles',JSON.stringify(profiles))}catch(e){alert('Não foi possível salvar. Escolha uma foto menor.')}}
 function defaultAvatar(){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#e7f2ff"/><circle cx="50" cy="35" r="17" fill="#7898b8"/><path d="M15 94c3-24 17-35 35-35s32 11 35 35" fill="#7898b8"/></svg>')}
 function bytesToHex(bytes){return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')}
-async function makePasswordHash(password,saltHex){
- const salt=saltHex?Uint8Array.from(saltHex.match(/.{2}/g),v=>parseInt(v,16)):crypto.getRandomValues(new Uint8Array(16));
- const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
- const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},key,256);
- return {hash:bytesToHex(bits),salt:bytesToHex(salt)};
+async function makePasswordHash(password,saltHex,forceFallback){
+ const salt=saltHex?Uint8Array.from(saltHex.match(/.{2}/g),v=>parseInt(v,16)):(window.crypto&&crypto.getRandomValues?window.crypto.getRandomValues(new Uint8Array(16)):Uint8Array.from({length:16},()=>Math.floor(Math.random()*256)));
+ const saltHexOut=bytesToHex(salt);
+ if(!forceFallback&&window.crypto&&window.crypto.subtle&&window.crypto.subtle.importKey){
+  const key=await window.crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await window.crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},key,256);
+  return {hash:bytesToHex(bits),salt:saltHexOut};
+ }
+ // Fallback para contextos não seguros (arquivo local/visualizador): crypto.subtle não existe fora de HTTPS/localhost.
+ let h1=0xdeadbeef^salt.length,h2=0x41c6ce57^salt.length;const txt=saltHexOut+'|'+password;
+ for(let r=0;r<5000;r++){for(let i=0;i<txt.length;i++){const ch=txt.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909)}
+ const part=n=>(n>>>0).toString(16).padStart(8,'0');
+ return {hash:'fb1'+part(h2)+part(h1)+part(h1^h2)+part(Math.imul(h1,31)^h2),salt:saltHexOut};
 }
 async function checkPassword(user,password){
  if(user.noPassword===true)return password==='';
- if(user.passwordHash&&user.passwordSalt){const h=await makePasswordHash(password,user.passwordSalt);return h.hash===user.passwordHash}
+ if(user.passwordHash&&user.passwordSalt){const h=await makePasswordHash(password,user.passwordSalt,String(user.passwordHash).startsWith('fb1'));return h.hash===user.passwordHash}
  // Compatibilidade: valida contas antigas e migra a senha para hash.
  if(typeof user.password==='string'&&user.password===password){const h=await makePasswordHash(password);user.passwordHash=h.hash;user.passwordSalt=h.salt;delete user.password;user.noPassword=false;saveProfiles();return true}
  return false;
@@ -309,7 +317,7 @@ async function finishFirstSetup(){
  if(!noPass&&pass.length<4){err.textContent='A senha precisa ter pelo menos 4 caracteres.';return}
  if(!noPass&&pass!==confirm){err.textContent='As senhas não coincidem.';return}
  const user={name,photo:'',noPassword:noPass,passwordHash:'',passwordSalt:''};
- if(!noPass){const h=await makePasswordHash(pass);user.passwordHash=h.hash;user.passwordSalt=h.salt}
+ try{if(!noPass){const h=await makePasswordHash(pass);user.passwordHash=h.hash;user.passwordSalt=h.salt}}catch(e){err.textContent='Não foi possível criar a senha neste navegador. Marque "Não quero usar senha" ou abra o NEXUS pelo link do site.';return}
  profiles=[user];selectedProfile=0;saveProfiles();localStorage.setItem('nexusSetupComplete','yes');$('firstSetup').style.display='none';$('lock').style.display='flex';$('desktop').style.display='none';renderSelectedProfile();
 }
 $('finishSetup').onclick=finishFirstSetup;
