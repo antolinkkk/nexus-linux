@@ -651,7 +651,7 @@ body.nx-light .cr-banner p{color:#5f6368}
 </head>
 <body class="wall-photo">
 <div id="wall"></div>
-<button id="fsBtn" title="Tela cheia" aria-label="Tela cheia" style="position:fixed;top:14px;right:14px;z-index:100000;width:44px;height:44px;border-radius:14px;border:1px solid #ffffff40;background:rgba(10,25,50,.55);color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+<button id="fsBtn" title="Tela cheia" aria-label="Tela cheia" style="position:fixed;top:14px;right:14px;z-index:100000;width:44px;height:44px;border-radius:14px;border:1px solid #ffffff40;background:rgba(10,25,50,.55);color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
 
 <div id="firstSetup" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
  <div class="setupCard">
@@ -1539,16 +1539,26 @@ async function nxAction(action,el){
 
 </script>
 <script>
+/* Botão de tela cheia: dissolve ao entrar; ao sair da tela cheia da página,
+   volta e FICA visível para o próximo clique (pedido do Antônio, 2026-12-30). */
 (function(){
  var btn=document.getElementById('fsBtn');if(!btn)return;
- var timer=null,hidden=false,used=false;
+ var timer=null,hidden=false,used=false,everUsed=false,wasPageFs=false;
+ var reduced=false;
+ try{reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
+ /* PWA já em display-mode fullscreen: botão desnecessário */
+ var pwaFs=false;
+ try{pwaFs=!!(window.matchMedia&&window.matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement&&!document.webkitFullscreenElement)}catch(e){}
+ if(pwaFs){btn.style.display='none';return}
  function particles(){
+  if(reduced)return;
   var r=btn.getBoundingClientRect();
   for(var i=0;i<70;i++){
    var d=document.createElement('div');
    var size=2+Math.random()*5;
    d.style.cssText='position:fixed;z-index:100001;pointer-events:none;border-radius:50%;background:rgba(190,220,255,'+(0.35+Math.random()*0.6)+');width:'+size+'px;height:'+size+'px;left:'+(r.left+Math.random()*r.width)+'px;top:'+(r.top+Math.random()*r.height)+'px;filter:blur('+(Math.random()*1.5)+'px)';
    document.body.appendChild(d);
+   if(!d.animate){if(d.parentNode)d.parentNode.removeChild(d);continue}
    var dx=30+Math.random()*130,dy=-10-Math.random()*70;
    d.animate([
     {transform:'translate(0,0) scale(1)',opacity:1},
@@ -1558,18 +1568,59 @@ async function nxAction(action,el){
  }
  function dissolve(){
   if(hidden)return;hidden=true;particles();
-  btn.style.transition='opacity 1.1s ease, filter 1.1s ease, transform 1.1s ease';
-  btn.style.opacity='0';btn.style.filter='blur(6px)';btn.style.transform='translateX(18px) scale(.85)';
+  btn.style.transition=reduced?'none':'opacity 1.1s ease, filter 1.1s ease, transform 1.1s ease';
+  btn.style.opacity='0';btn.style.filter=reduced?'none':'blur(6px)';
+  btn.style.transform=reduced?'none':'translateX(18px) scale(.85)';
   btn.style.pointerEvents='none';
  }
- function show(delay){
-  if(used)return;
-  if(hidden){hidden=false;btn.style.transition='opacity .35s ease, filter .35s ease, transform .35s ease';btn.style.opacity='1';btn.style.filter='none';btn.style.transform='none';btn.style.pointerEvents='auto';}
+ /* Reaparece e fica: sem timer de dissolução */
+ function showStay(){
+  clearTimeout(timer);timer=null;hidden=false;
+  btn.style.transition=reduced?'none':'opacity .35s ease, filter .35s ease, transform .35s ease';
+  btn.style.opacity='1';btn.style.filter='none';btn.style.transform='none';
+  btn.style.pointerEvents='auto';
+ }
+ /* Auto-sumir por inatividade: só antes do primeiro uso */
+ function showIdle(delay){
+  if(everUsed||wasPageFs)return;
+  if(hidden)showStay();
   clearTimeout(timer);timer=setTimeout(dissolve,delay||3000);
  }
- ['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,function(){show(3000)},{passive:true})});
- btn.addEventListener('click',function(){used=true;clearTimeout(timer);timer=setTimeout(dissolve,1000)});
- show(3000);
+ ['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){
+  window.addEventListener(ev,function(){showIdle(3000)},{passive:true});
+ });
+ function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+ function onFsChange(){
+  var el=fsEl();
+  if(el===document.documentElement){
+   /* entrou na tela cheia da página: dissolve em 1s, como antes */
+   wasPageFs=true;used=true;everUsed=true;
+   clearTimeout(timer);timer=setTimeout(dissolve,1000);
+  }else if(!el&&wasPageFs){
+   /* saiu da tela cheia da página: botão volta e fica para clicar */
+   wasPageFs=false;used=false;showStay();
+  }
+  /* iframe (YouTube/Chrome) entrando/saindo: não mexe no botão */
+ }
+ document.addEventListener('fullscreenchange',onFsChange);
+ document.addEventListener('webkitfullscreenchange',onFsChange);
+ btn.addEventListener('click',function(){
+  everUsed=true;clearTimeout(timer);timer=null;
+  try{
+   if(fsEl()===document.documentElement){
+    var ex=document.exitFullscreen||document.webkitExitFullscreen;
+    if(ex){var pe=ex.call(document);if(pe&&pe.catch)pe.catch(function(){})}
+    return;
+   }
+   var req=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
+   if(!req){showStay();return}
+   var p=req.call(document.documentElement);
+   if(p&&p.catch)p.catch(function(){if(!wasPageFs)showStay()});
+   /* dissolução só acontece no fullscreenchange de entrada;
+      se o pedido falhar, o botão continua visível */
+  }catch(e){if(!wasPageFs)showStay()}
+ });
+ showIdle(3000);
 })();
 </script>
 <script>
