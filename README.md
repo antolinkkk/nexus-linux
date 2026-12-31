@@ -73,3 +73,118 @@ Tudo continua em um único arquivo `index.html`, sem bibliotecas externas, com c
 
 - Bloom azul vivo em paisagem e retrato, preenchendo a tela inteira (cover) na área de trabalho, tela de bloqueio e login, sem retângulo visível nem faixas.
 - Nexus 2 e imagens personalizadas continuam como opções.
+
+## O que o NEXUS é (e o que ele não é)
+
+O NEXUS Linux é um **ambiente desktop web** inspirado no Windows 11: ele roda
+dentro do navegador, por cima do Android. Ele **não substitui o Android nem o
+Windows, não inicializa o aparelho** e não apaga nem altera o sistema do
+celular. Fechar o navegador fecha o NEXUS — o Android continua intacto.
+
+Os dados (contas, arquivos, configurações) ficam guardados **neste navegador,
+separados por origem** (o endereço do site). Limpar os dados do navegador ou
+trocar de endereço faz os dados sumirem daquela origem.
+
+### Exportar backup
+
+Em **Configurações → Sistema → Recuperação → Exportar backup**, o NEXUS gera
+um arquivo com suas configurações, contas e papel de parede. Guarde esse
+arquivo (por exemplo, numa conversa salva ou na nuvem) e importe pelo mesmo
+caminho se trocar de navegador ou de endereço.
+
+### Caminhos futuros (sempre reversíveis)
+
+- **PWA**: instalar pela tela inicial do Chrome (abaixo) — continua sendo o
+  mesmo site, sem apagar nada.
+- **App empacotado**: um dia, empacotar o mesmo código como aplicativo.
+- **Linux de verdade ao lado do Android**: via Termux, sem substituir o
+  sistema do aparelho.
+
+Nenhum caminho instala o NEXUS como sistema padrão nem faz nada sem volta.
+
+## Instalar como aplicativo (PWA) pelo Chrome
+
+Com o NEXUS aberto pelo endereço HTTPS (GitHub Pages):
+
+1. Toque no menu **⋮** do Chrome.
+2. Toque em **Instalar aplicativo** (ou **Adicionar à tela inicial**).
+3. Confirme. O ícone do NEXUS aparece na tela inicial e ele abre em tela
+   cheia, sem a barra de endereço.
+
+Por baixo: `manifest.webmanifest` + ícones em `icons/` + `sw.js` (service
+worker). O service worker busca **sempre a versão nova na rede primeiro**
+(network-first) e só usa a cópia guardada se você estiver offline — ele nunca
+serve uma versão velha havendo conexão. Quando sai uma versão nova, o NEXUS
+mostra um aviso interno ("Nova versão do NEXUS disponível") e só atualiza
+quando você tocar em **Atualizar agora**. Abrindo o `index.html` solto (sem
+servidor), tudo funciona igual, só sem a instalação como aplicativo.
+
+## Clima real (Open-Meteo)
+
+O cartão de Clima dos Widgets e a barra de tarefas mostram temperatura e
+condição reais da API gratuita **Open-Meteo** (sem chave). Você escolhe a
+cidade buscando pelo nome no próprio cartão — o NEXUS **não usa sua
+localização** nem pede permissão. Sem cidade escolhida ou offline, ele diz
+isso com todas as letras: nenhuma temperatura é inventada. A leitura fica em
+cache curto (30 minutos) com a hora da atualização.
+
+## Aplicativos novos (missão MEGA, 2026-12-31)
+
+Todos funcionais, dentro do NEXUS, com tema claro e escuro:
+
+- **Bloco de Notas**: notas `.txt` nas pastas do NEXUS, rascunho automático,
+  abrir/salvar/salvar como e baixar o `.txt` de verdade.
+- **Calculadora**: contas com memória e histórico da sessão, sem `eval`.
+- **Relógio**: relógios do mundo, cronômetro, temporizador e alarmes locais.
+- **Fotos**: imagens da pasta Imagens, girar, ampliar, excluir (com
+  confirmação) e definir como papel de parede.
+- **Paint**: pincel e borracha, salvar PNG na pasta Imagens ou baixar o PNG.
+- **Mídia** (e atalhos Música/Vídeos): áudio e vídeo pequenos das pastas
+  Música e Vídeos, com o player nativo do navegador.
+- **Loja NEXUS**: catálogo **local** dos aplicativos do próprio NEXUS — sem
+  download, sem conta e sem pagamento. "Instalar" fixa no menu Iniciar e
+  "Desinstalar" só desfixa: o aplicativo e os dados continuam no NEXUS.
+  Arquivos e Configurações são do sistema e não desfixam pela Loja; a Loja
+  fixa e desfixa livre, ida e volta.
+- **Campo Minado**: três dificuldades, bandeiras, cronômetro e recordes
+  locais.
+- **Executar** (Win+R): abre aplicativos pelo nome — `notepad`, `calc`,
+  `paint`, `explorer`, `settings`, `terminal`, `chrome`, `loja`,
+  `campo-minado` — com histórico local e erro honesto para nome desconhecido.
+- **Conquistas locais**: avisos discretos, uma única vez por conquista, só
+  neste aparelho; desligáveis e apagáveis em Configurações → Jogos.
+
+Limites honestos dos aplicativos: os arquivos vivem no armazenamento local
+do navegador (~5 MiB por origem, dividido com contas, papel de parede e
+configurações). Arquivo grande demais guarda só nome e tamanho, com aviso —
+nunca sucesso falso. Mídia grande pode não tocar; para isso, o arquivo
+original continua no Android.
+
+## Como publicar (arquivos juntos)
+
+Publique **todos juntos**, na mesma pasta (raiz do GitHub Pages), nesta ordem
+de importância — o `index.html` sozinho funciona, mas sem os outros não há
+instalação como aplicativo (PWA) nem uso offline completo:
+
+1. `index.html` — o NEXUS inteiro (HTML, CSS e JavaScript).
+2. `manifest.webmanifest` — nome, ícones e modo tela cheia do PWA.
+3. `sw.js` — service worker (rede primeiro; cache só como reserva offline).
+4. `icons/` — `icon-192.png`, `icon-512.png` e `icon-maskable-512.png`
+   (mais o `icon.svg` na raiz).
+5. `README.md` — este arquivo.
+
+No GitHub: envie os arquivos para a branch `main` e aguarde o GitHub Pages
+publicar. Se só o `index.html` mudar, basta enviar ele; se o `sw.js` mudar,
+envie ele junto para o aviso de nova versão funcionar. Nada disso instala o
+NEXUS como sistema padrão nem faz nada sem volta: apagar o ícone da tela
+inicial ou limpar os dados do navegador desfaz tudo, e o Android continua
+intacto.
+
+## Licenças e referências
+
+- Código do NEXUS: projeto pessoal do Antônio (antolinkkk/nexus-linux).
+- Ícones no estilo Fluent (Microsoft): se algum ícone Fluent for usado, ele é
+  distribuído sob licença **MIT**.
+- **Win11React** (projeto de código aberto sob **CC0**) foi usado apenas como
+  régua de medidas e proporções da interface — nenhum código dele foi copiado.
+- Dados de clima: Open-Meteo (CC BY 4.0), buscados direto do navegador.
