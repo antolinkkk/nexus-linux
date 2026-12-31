@@ -585,6 +585,7 @@ button:active{transform:scale(.98)}
 .cr-shortcuts button:hover{background:rgba(255,255,255,.09)}
 .cr-shortcuts .cr-ico{width:48px;height:48px;border-radius:50%;background:#303134;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}
 .cr-shortcuts .cr-ico svg{width:26px;height:26px}
+.cr-accounts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}.cr-accounts button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e8eaed;font-size:13.5px;font-weight:600;cursor:pointer}.cr-accounts button:hover{background:rgba(255,255,255,.16)}body.nx-light .cr-accounts button{border-color:rgba(0,0,0,.22);background:rgba(0,0,0,.04);color:#202124}body.nx-light .cr-accounts button:hover{background:rgba(0,0,0,.09)}
 .cr-home-note{margin-top:28px;color:#9aa0a6;font-size:12.5px;text-align:center;max-width:520px;line-height:1.55}
 .cr-list{max-width:760px;margin:0 auto;padding:26px 18px 40px}
 .cr-list h2{font-size:23px;font-weight:500;margin:4px 0 18px}
@@ -1862,6 +1863,8 @@ personal:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r=
 accounts:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#038387"/><circle cx="24" cy="18" r="7" fill="#fff"/><path d="M10 40c2.4-7 7.6-10.5 14-10.5S35.6 33 38 40a20 20 0 0 1-28 0z" fill="#fff"/></svg>',
 update:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#107c10"/><path d="M35 24a11 11 0 1 1-3.2-7.8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M36 9v8h-8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 store:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="14" width="34" height="28" rx="4" fill="#0f6cbd"/><path d="M7 14l4-8h26l4 8z" fill="#4cc2ff"/><path d="M17 42V28h14v14" fill="#fff" opacity=".9"/></svg>',
+whatsapp:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#25d366"/><path d="M24 9.5a14.5 14.5 0 0 0-12.4 21.9L9.5 38.5l7.3-2A14.5 14.5 0 1 0 24 9.5z" fill="#fff"/><path d="M24 12.6a11.4 11.4 0 0 0-9.7 17.3l-.4.7-.9 3.2 3.3-.9.7.4A11.4 11.4 0 1 0 24 12.6z" fill="#25d366"/><path d="M19.2 17.6c.3-.7 1.3-.8 1.7-.1l1 1.8c.2.4.1.9-.2 1.2l-.7.7a10.6 10.6 0 0 0 4.4 4.4l.7-.7c.3-.3.8-.4 1.2-.2l1.8 1c.7.4.6 1.4-.1 1.7-4.9 2.3-12.1-4.9-9.8-9.8z" fill="#fff"/></svg>',
+claudeChat:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="11" fill="#6d5df6"/><path d="M14 15h20a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9.5L17 38v-6h-3a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#fff"/><circle cx="18" cy="23.5" r="2.1" fill="#6d5df6"/><circle cx="24" cy="23.5" r="2.1" fill="#6d5df6"/><circle cx="30" cy="23.5" r="2.1" fill="#6d5df6"/></svg>',
 search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>',
 power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg>',
 lockIco:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
@@ -2114,12 +2117,21 @@ function setupWindows(){
  });
 }
 
+/* ---------- atalhos externos honestos (WhatsApp/Claude) ---------- */
+var CLAUDE_WHATSAPP_URL='https://wa.me/hatch/link';
+var CLAUDE_APP_URL='intent://chat#Intent;scheme=hatch;package=com.facebook.aura;S.browser_fallback_url=https%3A%2F%2Fmuse.ai%2F;end';
+function openExternal(url){window.open(url,'_blank','noopener')}
+function openClaudeWhatsApp(){openExternal(CLAUDE_WHATSAPP_URL)}
+function openClaudeApp(){window.location.href=CLAUDE_APP_URL}
+window.CLAUDE_APP_URL=CLAUDE_APP_URL;window.CLAUDE_WHATSAPP_URL=CLAUDE_WHATSAPP_URL;
+
 /* ---------- área de trabalho ---------- */
 var DESK=[
  {id:'pc',name:'Este PC',ico:ICO.pc,act:function(){winOpen('files');exNav('inicio')}},
  {id:'files',name:'Arquivos',ico:ICO.files,act:function(){winOpen('files')}},
  {id:'settings',name:'Configurações',ico:ICO.settings,act:function(){winOpen('settings')}},
  {id:'browser',name:'Google Chrome',ico:ICO.browser,act:function(){winOpen('browser')}},
+ {id:'whatsapp',name:'WhatsApp',ico:ICO.whatsapp,sub:'Abre no WhatsApp',act:openClaudeWhatsApp},
  {id:'terminal',name:'Terminal',ico:ICO.terminal,act:function(){winOpen('terminal')}},
  {id:'recycle',name:'Lixeira',ico:ICO.recycle,act:function(){winOpen('recycle')}},
  {id:'about',name:'Sobre',ico:ICO.about,act:function(){winOpen('about')}}
@@ -2127,7 +2139,7 @@ var DESK=[
 function renderDesktop(){
  var root=$('shortcuts');if(!root)return;
  root.innerHTML=DESK.map(function(d){
-  return '<div class="shortcut" role="button" tabindex="0" data-desk="'+d.id+'" aria-label="'+esc(d.name)+'"><span class="desk-ico">'+d.ico+'</span><span>'+esc(d.name)+'</span></div>';
+  return '<div class="shortcut" role="button" tabindex="0" data-desk="'+d.id+'" aria-label="'+esc(d.name+(d.sub?' — '+d.sub:''))+'" title="'+esc(d.name+(d.sub?' — '+d.sub:''))+'"><span class="desk-ico">'+d.ico+'</span><span>'+esc(d.name)+'</span></div>';
  }).join('');
  root.querySelectorAll('[data-desk]').forEach(function(el){
   var item=DESK.find(function(d){return d.id===el.dataset.desk});
@@ -2145,6 +2157,8 @@ var PINNED=[
  {id:'files',name:'Explorador de Arquivos',ico:ICO.files,act:function(){winOpen('files')}},
  {id:'settings',name:'Configurações',ico:ICO.settings,act:function(){winOpen('settings')}},
  {id:'browser',name:'Google Chrome',ico:ICO.browser,act:function(){winOpen('browser')}},
+ {id:'whatsapp',name:'WhatsApp',ico:ICO.whatsapp,sub:'Abre no WhatsApp',act:openClaudeWhatsApp},
+ {id:'claude',name:'Falar com o Claude',ico:ICO.claudeChat,sub:'Abre no app Muse',act:openClaudeApp},
  {id:'terminal',name:'Terminal',ico:ICO.terminal,act:function(){winOpen('terminal')}},
  {id:'photos',name:'Fotos',ico:ICO.photos,act:function(){winOpen('files');exNav('imagens')}},
  {id:'music',name:'Música',ico:ICO.music,act:function(){winOpen('files');exNav('musica')}},
@@ -2174,6 +2188,7 @@ function recommended(){
    if(p)out.push({name:p.name,sub:'Aberto recentemente',ico:p.ico,act:p.act});
   });
  }catch(e){}
+ out.unshift({name:'Falar com o Claude',sub:'Abre no app Muse',ico:ICO.claudeChat,act:openClaudeApp});
  out.push({name:'Nexus 1',sub:'Plano de fundo padrão',ico:ICO.personal,act:function(){winOpen('settings');go('per-wallpaper')}});
  out.push({name:'Nexus 2',sub:'Plano de fundo',ico:ICO.personal,act:function(){winOpen('settings');go('per-wallpaper')}});
  out.push({name:'Este PC',sub:'Explorador de Arquivos',ico:ICO.pc,act:function(){winOpen('files');exNav('inicio')}});
@@ -2191,7 +2206,7 @@ function renderStart(){
    '<div class="start-search" id="startSearchWrap">'+ICO.search+'<input id="search" type="text" placeholder="Pesquise aplicativos, configurações e documentos" autocomplete="off" aria-label="Pesquisar no Iniciar"></div>'+
    '<div id="startPinnedWrap"><div class="start-head"><h3>Fixados</h3><button id="startAllBtn">'+(startAll?'Voltar &lt;':'Todos os aplicativos &gt;')+'</button></div>'+
    '<div class="files win-pinned" id="startPinned">'+pinned.map(function(p){
-     return '<button class="pin-app" data-pin="'+p.id+'" data-name="'+esc(norm(p.name))+'">'+p.ico+'<span>'+esc(p.name)+'</span></button>';
+     return '<button class="pin-app" data-pin="'+p.id+'" data-name="'+esc(norm(p.name))+'"'+(p.sub?' title="'+esc(p.name+' — '+p.sub)+'" aria-label="'+esc(p.name+' — '+p.sub)+'"':'')+'>'+p.ico+'<span>'+esc(p.name)+'</span></button>';
    }).join('')+'</div></div>'+
    '<div id="startRecWrap"><div class="start-head" style="margin-top:20px"><h3>Recomendados</h3></div>'+
    '<div class="start-rec" id="startRec">'+recommended().map(function(r,i){
@@ -2758,6 +2773,8 @@ function setupBrowser(){
    '<div class="cr-logo"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g">l</span><span class="r">e</span></div>'+
    '<div class="cr-search">'+I.search+'<input id="crHomeSearch" type="text" placeholder="Pesquise no Bing ou digite um endereço" autocomplete="off" aria-label="Pesquisar"></div>'+
    '<div class="cr-shortcuts">'+shortcutsHTML()+'</div>'+
+   '<div class="cr-accounts"><button data-account="https://myaccount.google.com/">Entrar no Google</button><button data-account="https://login.microsoftonline.com/">Entrar no Bing/Microsoft</button></div>'+
+   '<p class="cr-home-note">Por segurança, o login abre fora do NEXUS. A busca aqui dentro funciona sem login.</p>'+
    '<p class="cr-home-note">Você navega dentro do NEXUS, sem sair daqui. Alguns sites (como Google e YouTube) bloqueiam abrir dentro de outro site por segurança — nesses casos o NEXUS avisa e oferece abrir fora.</p>'+
   '</div>';
  }
@@ -2943,6 +2960,7 @@ function setupBrowser(){
    var hs=$('crHomeSearch');
    if(hs)hs.addEventListener('keydown',function(e){if(e.key==='Enter')navigate(resolveInput(hs.value))});
    page.querySelectorAll('[data-url]').forEach(function(b){b.onclick=function(){navigate(b.dataset.url)}});
+   page.querySelectorAll('[data-account]').forEach(function(b){b.onclick=function(){window.open(b.dataset.account,'_blank','noopener')}});
    page.querySelectorAll('[data-open]').forEach(function(el){
     el.onclick=function(ev){if(ev.target.closest('[data-del]'))return;navigate(el.dataset.open)};
     el.onkeydown=function(e){if(e.key==='Enter')navigate(el.dataset.open)};
@@ -3617,7 +3635,9 @@ var APPS=[
  {id:'browser',title:'Google Chrome',kw:'internet web chrome google'},
  {id:'terminal',title:'Terminal',kw:'terminal comandos linux console'},
  {id:'recycle',title:'Lixeira',kw:'lixeira excluidos restaurar'},
- {id:'about',title:'Sobre o NEXUS Linux',kw:'sobre versao sistema'}
+ {id:'about',title:'Sobre o NEXUS Linux',kw:'sobre versao sistema'},
+ {id:'whatsapp',title:'WhatsApp',kw:'whatsapp conversa mensagem claude',ext:'https://wa.me/hatch/link',sub:'Abre no WhatsApp'},
+ {id:'claude',title:'Falar com o Claude',kw:'claude muse app conversa falar',ext:window.CLAUDE_APP_URL,direct:true,sub:'Abre no app Muse'}
 ];
 function fileResults(q){
  var out=[];
@@ -3634,7 +3654,7 @@ function groupedResults(qRaw){
  var q=norm(qRaw).trim();if(!q)return[];
  var terms=q.split(/\s+/);
  var apps=APPS.filter(function(a){return terms.every(function(t){return norm(a.title+' '+a.kw).includes(t)})})
-  .map(function(a){return{kind:'app',id:a.id,title:a.title,sub:'Aplicativo',group:'Aplicativos'}});
+  .map(function(a){return{kind:a.ext?'ext':'app',id:a.id,url:a.ext,direct:!!a.direct,title:a.title,sub:a.sub||'Aplicativo',group:'Aplicativos'}});
  var pages=[];
  try{
   if(typeof NX_PAGES!=='undefined'){
@@ -3669,7 +3689,9 @@ function renderGrouped(){
 function openGrouped(r){
  if(!r)return;
  tbBox.style.display='none';tbInput.value='';tbInput.blur();
- if(r.kind==='app')openApp2(r.id);
+ if(r.kind==='ext'&&r.direct)window.location.href=r.url;
+ else if(r.kind==='ext')window.open(r.url,'_blank','noopener');
+ else if(r.kind==='app')openApp2(r.id);
  else if(r.kind==='page'){openApp2('settings');try{nxGo(r.id)}catch(e){}}
  else{openApp2('files');try{EX.exNavigate(r.isFolder?r.id:r.parent)}catch(e){}}
  beep(659,.1);
@@ -3839,18 +3861,18 @@ window.__nexus2h={openTaskView:openTaskView,renderWidgets:renderWidgets,applyLay
 #wall,#lock,#login{background-color:#04101f;background-size:cover;background-position:center;background-repeat:no-repeat}
 /* Area de trabalho: 1 coluna a esquerda, icones pequenos */
 #desktop{padding:8px 6px calc(var(--tbh,38px) + 6px)}
-#shortcuts{grid-auto-flow:row;grid-template-columns:76px;grid-template-rows:repeat(7,minmax(44px,calc((100dvh - var(--tbh,38px) - 14px)/7)));grid-auto-columns:76px;gap:0;width:76px}
+#shortcuts{grid-auto-flow:row;grid-template-columns:76px;grid-template-rows:repeat(8,minmax(40px,calc((100dvh - var(--tbh,38px) - 14px)/8)));grid-auto-columns:76px;gap:0;width:76px}
 .shortcut{gap:2px;padding:3px 1px;font-size:10.5px;line-height:1.12;border-radius:5px}
 .shortcut .desk-ico,.shortcut .desk-ico svg{width:26px;height:26px}
 .shortcut span{max-width:74px;overflow-wrap:normal;word-break:normal}
-#shortcuts.w2-small{grid-template-rows:repeat(7,minmax(42px,calc((100dvh - var(--tbh,38px) - 14px)/7)))}
+#shortcuts.w2-small{grid-template-rows:repeat(8,minmax(38px,calc((100dvh - var(--tbh,38px) - 14px)/8)))}
 #shortcuts.w2-small .desk-ico,#shortcuts.w2-small .desk-ico svg{width:22px;height:22px}
 #shortcuts.w2-small .shortcut{font-size:10px}
-#shortcuts.w2-large{grid-template-rows:repeat(7,minmax(46px,calc((100dvh - var(--tbh,38px) - 14px)/7)))}
+#shortcuts.w2-large{grid-template-rows:repeat(8,minmax(42px,calc((100dvh - var(--tbh,38px) - 14px)/8)))}
 #shortcuts.w2-large .desk-ico,#shortcuts.w2-large .desk-ico svg{width:30px;height:30px}
 #shortcuts.w2-large .shortcut{font-size:11px}
 .shortcut.w2-drag{width:76px}
-@media(orientation:portrait){#shortcuts{grid-template-rows:repeat(7,64px)}#shortcuts.w2-small{grid-template-rows:repeat(7,58px)}#shortcuts.w2-large{grid-template-rows:repeat(7,70px)}.shortcut{font-size:11px}.shortcut .desk-ico,.shortcut .desk-ico svg{width:30px;height:30px}}
+@media(orientation:portrait){#shortcuts{grid-template-rows:repeat(8,56px)}#shortcuts.w2-small{grid-template-rows:repeat(8,52px)}#shortcuts.w2-large{grid-template-rows:repeat(8,62px)}.shortcut{font-size:11px}.shortcut .desk-ico,.shortcut .desk-ico svg{width:30px;height:30px}}
 /* Barra de tarefas fina */
 #taskbar{padding:2px 6px;gap:4px}
 #taskbar button{width:30px;height:30px;border-radius:6px}
