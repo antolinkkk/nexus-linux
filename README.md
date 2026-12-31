@@ -53,3 +53,18 @@ Tudo continua em um único arquivo `index.html`, sem bibliotecas externas, com c
 - Protetor de tela estilo Windows: relógio e data em tela cheia após inatividade no desktop (padrão 3 minutos; configurável em Configurações → Personalização → Tela de bloqueio → Protetor de tela, incluindo "Nunca"). Toque ou tecla volta ao NEXUS.
 - Miniaturas mais fiéis nos cartões da Visão de Tarefas e do Alt+Tab, com barra de título e lateral simuladas.
 - Polimento visual de janelas, menu Iniciar, barra de tarefas e cartões, mantendo superfícies sólidas sem Liquid Glass e sem fundo animado.
+
+## Google Chrome integrado
+
+- O app Navegador virou Google Chrome integrado: clicar no ícone abre a janela do Chrome dentro do NEXUS, com abas (nova guia com +, fechar), voltar/avançar/recarregar, página inicial estilo Google, barra de endereço/pesquisa com cadeado, estrela de favoritos e menu de três pontinhos (nova guia, histórico, favoritos, abrir fora, limpar histórico).
+- Os sites carregam dentro da janela (iframe), sem sair do NEXUS. A pesquisa usa o Bing, que permite incorporação — Google e DuckDuckGo bloqueiam abrir dentro de outro site.
+- Sites que bloqueiam incorporação (Google, YouTube, Facebook etc.) mostram aviso honesto dentro da janela, com opção de abrir fora como último recurso. Vídeos do YouTube colados na barra abrem incorporados.
+- Histórico e favoritos salvos no aparelho (localStorage), com páginas próprias dentro do Chrome.
+
+## Zoom 65 + referência Windows 11
+
+- Escala geral da interface em 65% por padrão (ajustável em Configurações → Sistema → Tela → Escala da interface), aplicada à barra de tarefas fina, ícones, menu Iniciar, painéis e janelas.
+- Ícones da área de trabalho em uma coluna à esquerda, pequenos, com "Configurações" inteiro.
+- Centro da barra igual à referência: Iniciar, Pesquisar pequeno, Arquivos, Configurações (engrenagem) e Chrome. Visão de Tarefas pelo menu de contexto da barra, Widgets ou Alt+Tab.
+- Esquerda com nuvem e período real (sem temperatura inventada); direita com setinha de ícones ocultos, Wi-Fi, som, bateria e relógio/data juntinhos.
+- Papel de parede Bloom inteiro, menor e centralizado, com fundo escuro ao redor (sem zoom colossal).
