@@ -68,3 +68,8 @@ Tudo continua em um único arquivo `index.html`, sem bibliotecas externas, com c
 - Centro da barra igual à referência: Iniciar, Pesquisar pequeno, Arquivos, Configurações (engrenagem) e Chrome. Visão de Tarefas pelo menu de contexto da barra, Widgets ou Alt+Tab.
 - Esquerda com nuvem e período real (sem temperatura inventada); direita com setinha de ícones ocultos, Wi-Fi, som, bateria e relógio/data juntinhos.
 - Papel de parede Bloom inteiro, menor e centralizado, com fundo escuro ao redor (sem zoom colossal).
+
+## Papéis de parede sem bordas
+
+- Bloom azul vivo em paisagem e retrato, preenchendo a tela inteira (cover) na área de trabalho, tela de bloqueio e login, sem retângulo visível nem faixas.
+- Nexus 2 e imagens personalizadas continuam como opções.
